@@ -2,7 +2,7 @@
 
 #include"year_data.h"
 
-void initialiserTab(Annee tab[]){
+void initialiserTab(Annee tab[]){ // initialise le tableau 
 	for(int i=0; i<20; i++){
 		tab[i].year=2005+i; 
 		tab[i].nb_total_accident=0; 
