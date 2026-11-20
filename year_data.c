@@ -29,7 +29,6 @@ int main(int argc, char** argv){
 	int a,b,c,d,e,f,g,h,i; 
 	char temp[1000]; 
 	fgets(temp, 999, fi);
-	int n_ligne=0;
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
 			
 			
@@ -53,7 +52,6 @@ int main(int argc, char** argv){
 			tab_donnee[a-2005].nb_total_accident=b; 
 			
 		}
-		n_ligne++;
 	}
 	int x; 
 	printf("saisissez l'année que vous voulez consulter: \n"); 
