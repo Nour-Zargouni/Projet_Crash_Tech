@@ -17,7 +17,6 @@ void initialiserTab(Annee tab[]){ // initialise le tableau
 }
 
 
-
 int main(int argc, char** argv){
 	if(argc!=3){
 		printf("erreur dans le nombre d'argument"); 
@@ -33,9 +32,6 @@ int main(int argc, char** argv){
 	char temp[1000]; 
 	fgets(temp, 999, fi);
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-			
-			
-			
 		if(a<2005 || a>2024){
 			exit(4); 
 		}
@@ -53,9 +49,9 @@ int main(int argc, char** argv){
 		}
 		if(tab_donnee[a-2005].nb_total_accident<b){
 			tab_donnee[a-2005].nb_total_accident=b; 
-			
 		}
 	}
+	fclose(fi);
 	int x; 
 	printf("saisissez l'année que vous voulez consulter: \n"); 
 	scanf("%d", &x); 
@@ -63,7 +59,6 @@ int main(int argc, char** argv){
 	printf("le nb de victimes indemnes en %d est: %d \n",x, tab_donnee[x-2005].indemne); 
 	printf("le nb de victimes mortes en %d est: %d \n",x, tab_donnee[x-2005].mort); 
 	printf("le nb de victimes blessées gravement en %d est: %d \n",x, tab_donnee[x-2005].blesse_grave); 
-	printf("le nb de victimes blessées légèrement en %d est: %d \n",x, tab_donnee[x-2005].blesse_leger); 
-	fclose(fi); 
+	printf("le nb de victimes blessées légèrement en %d est: %d \n",x, tab_donnee[x-2005].blesse_leger);  
 	return 0; 
 }
