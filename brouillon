@@ -1,4 +1,6 @@
-age_data
+#include<stdio.h>
+
+//age_data
 // l'ASCII art pour l'affichage de la pyramide dans le terminal
 // verifier la securité de tt le code depuis le debut
 // ajt commentaire
