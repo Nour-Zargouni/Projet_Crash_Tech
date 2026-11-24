@@ -1,9 +1,10 @@
 #include<stdio.h>
+#include<stdlib.h>
 
-//age_data
 // l'ASCII art pour l'affichage de la pyramide dans le terminal
 // verifier la securité de tt le code depuis le debut
 // ajt commentaire
+ 
 
 typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans l'accident 
     int conducteur;
@@ -96,6 +97,124 @@ Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager){ 
 
     return pliste;
 }
+
+void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type) {
+    // choix: par genre=1, par type d'usager=2, par type précis=3, par genre précis=4, intersection entre genre et type précis=5
+    // filtre_genre: pas de filtre=-1, homme=1, femme=2, non révélé=0
+    //filtre_type: pas de filtre=-1, conducteur=1, passager=2, piéton=3
+    
+    // Condition d'arrêt
+    if (pliste == NULL) {
+        return;
+    }
+
+    // Appel récursif (du plus vieux au plus jeune)
+    afficherPyramideIntersection(pliste->suivant, choix, filtre_genre, filtre_type);
+
+    printf("----------------------------------------\n");
+    printf("Age : %d ans\n", pliste->age);
+
+    // 1er cas: stats par âge pour tous les genres (tous types confondus)
+    if(choix==1){
+        for(int i=0; i<3; i++){
+            int total=pliste->stats_par_genre[i].conducteur+pliste->stats_par_genre[i].passager+pliste->stats_par_genre[i].pieton;
+            printf(" Genre %d : %d impliqués\n", i, total);
+        }
+    }
+    
+    // 2e cas: stats par âge pour les trois types (tous genres confondus)
+    else if(choix==2){
+        for(int i=1; i<=3; i++) {
+            int total_type = 0;
+            for (int i = 0; i < 3; i++) {
+                if (t == 1) total_type += pliste->stats_par_genre[i].conducteur;
+                else if (t == 2) total_type += pliste->stats_par_genre[i].passager;
+                else if (t == 3) total_type += pliste->stats_par_genre[i].pieton;
+            }
+            printf("  -> Type %d : %d impliqués\n", t, total_type);
+        }
+    }
+
+    // 3e cas: un type précis pour tous les genres
+    else if (choix == 3) {
+        int total_type = 0;
+        for (int i = 0; i < 3; i++) {
+            if (filtre_type == 1) total_type += pliste->stats_par_genre[i].conducteur;
+            else if (filtre_type == 2) total_type += pliste->stats_par_genre[i].passager;
+            else if (filtre_type == 3) total_type += pliste->stats_par_genre[i].pieton;
+        }
+        printf("  -> Type %d (tous genres) : %d impliqués\n", filtre_type, total_type);
+    }
+    
+    // 4e cas: un genre précis pour tous les types
+    else if (choix == 4) {
+        int total_genre = pliste->stats_par_genre[filtre_genre].conducteur + 
+                          pliste->stats_par_genre[filtre_genre].passager + 
+                          pliste->stats_par_genre[filtre_genre].pieton;
+        printf("  -> Genre %d (tous types) : %d impliqués\n", filtre_genre, total_genre);
+    }
+    
+    // 5e cas : intersectionnalité (genre + type précis)
+    else if (choix == 5) {
+        int valeur = 0;
+        if (filtre_type == 1) valeur = pliste->stats_par_genre[filtre_genre].conducteur;
+        else if (filtre_type == 2) valeur = pliste->stats_par_genre[filtre_genre].passager;
+        else valeur = pliste->stats_par_genre[filtre_genre].pieton;
+
+        printf("  -> Filtre croisé (Genre %d, Type %d) : %d impliqués\n", filtre_genre, filtre_type, valeur);
+    }
+}
+
+void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type){
+    
+}
+
+void libererListe(Chainon* pliste) {
+    Chainon* courant = pliste;
+    while (courant != NULL) {
+        Chainon* temp = courant;
+        courant = courant->suivant;
+        free(temp); // On libère le chaînon actuel
+    }
+}
+
+int main(int argc, char** argv){
+	if(argc!=3){
+		printf("erreur dans le nombre d'argument"); 
+		exit(1); 
+	}
+    Chainon* pliste=NULL;
+	FILE* fi=fopen("cy_crash_tech_big_shuffled.csv", "r"); 
+	if(fi==NULL){
+		exit(2); 
+	}
+	int a,b,c,d,e,f,g,h,i; 
+	char temp[1000]; 
+	fgets(temp, 999, fi);
+	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
+	    int age=a-2005;      
+        int genre=b;     
+        int type_usager=c;
+        pliste = insertCroissant(pliste, age, genre, type_usager);
+	}
+	fclose(fi); 
+	// Afficher la pyramide des âges (du plus vieux au plus jeune)
+	printf("=== PYRAMIDE DES AGES ===\n");
+
+	//menu avc les filtres 
+	int choix, filtre_genre, filtre_type;
+	//par défaut
+	filtre_type=-1; 
+	filtre_genre=-1, 
+	choix=0; 
+	// affichage
+	// liberation de la mémoire 
+    return 0; 
+}
+
+
+
+
 
 
 
