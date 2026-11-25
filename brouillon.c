@@ -12,23 +12,23 @@ typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans
     int pieton;
 }StatsUsagers; 
 
-typedef struct chainon{ // nb d'age pas connu donc liste chainée + pratique 
+typedef struct chainon{ // nb d'âges pas connu donc liste chainée + pratique 
     int age; 
     /* tableau de stats par genre pour pouvoir avoir l'interectionnalité de l'âge et du type d'usager si demandé
     indice 1: homme
     indice 2: femme
     indice 0: non révélé */
-    StatsUsagers stats_par_genre[3]; 
+    StatsUsagers stats_par_genre[3]; //ex: stats_par_genre[1].passager= hommes qui sont passagers
     struct chainon* suivant; 
 }Chainon; 
 
-Chainon* creationChainon(int age){ 
+Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
     Chainon* nouveau=malloc(sizeof(Chainon)); 
     if(nouveau==NULL){
         exit(5); 
     }
     nouveau->age=age; 
-    for(int i = 0; i < 3; i++) {
+    for(int i = 0; i < 3; i++) { // initialise toutes les cases à zéro 
         nouveau->stats_par_genre[i].conducteur = 0;
         nouveau->stats_par_genre[i].passager = 0;
         nouveau->stats_par_genre[i].pieton = 0;
@@ -51,7 +51,7 @@ int existeAge(Chainon* pliste, int age){ // va permettre à renseigner à l'util
     return 0; 
 }
 
-void incrementerStats(StatsUsagers stats[], int type_usager, int genre){
+void incrementerStats(StatsUsagers stats[], int type_usager, int genre){ // procédure permettant d'incrémenter les types d'usagers en fonction de leur genre
    if (type_usager==1) {
         stats[genre].conducteur++;
     } else if (type_usager==2) {
@@ -63,7 +63,7 @@ void incrementerStats(StatsUsagers stats[], int type_usager, int genre){
 
 Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager){ // permet d'insérer chaque chaînon correspondant à un age dans l'ordre croisant pour facilité l'affichage de la pyramide des âges
    // 1. Liste vide ou âge plus petit que la tête de liste
-    if (pliste == NULL || pliste->age > age) {
+    if(pliste==NULL || age<pliste->age){
         Chainon* nouveau = creationChainon(age);
         incrementerStats(nouveau->stats_par_genre[genre], type_usager, genre);
         nouveau->suivant = pliste;
