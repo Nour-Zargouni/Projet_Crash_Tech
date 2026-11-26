@@ -1,3 +1,5 @@
+// faire un buffer
+
 typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans l'accident 
     int conducteur;
     int passager;
@@ -97,7 +99,7 @@ Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager){ 
     return pliste;
 }
 
-void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, Tranche intervalle) {
+void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, int intervalle) {
     // choix: par genre=1, par type d'usager=2, par type précis=3, par genre précis=4, intersection entre genre et type précis=5
     // filtre_genre: pas de filtre=-1, homme=1, femme=2, non révélé=0
     //filtre_type: pas de filtre=-1, conducteur=1, passager=2, piéton=3
@@ -115,10 +117,8 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
     // 1er cas: stats par âge par genres (tous types confondus)
     if(choix==1){
         for(int i=0; i<3; i++){
-        	if(pliste->age>intervalle.debut && pliste->age<intervalle.fin){
         		int total=pliste->stats_par_genre[i].conducteur+pliste->stats_par_genre[i].passager+pliste->stats_par_genre[i].pieton;
             		printf(" Genre %d : %d impliqués\n", i, total);
-            	}
         }
     }
     // 2e cas: stats par âge par type d'usager (tous genres confondus)
@@ -127,11 +127,9 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
     	 int total_passager=0; 
     	 int total_pieton=0; 
         for(int i=0; i<3; i++) { 
-        	if(pliste->age>intervalle.debut && pliste->age<intervalle.fin){
 			total_conducteur+=pliste->stats_par_genre[i].conducteur;
 			total_passager+=pliste->stats_par_genre[i].passager;
 			total_pieton+=pliste->stats_par_genre[i].pieton;
-		}
 	}
             printf("  -> conducteur: %d impliqués\n", total_conducteur);
             printf("  -> passager : %d impliqués\n", total_passager);
@@ -142,7 +140,6 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
     else if(choix==3){
         int total_type=0;
         for(int i=0; i<3; i++) {
-            if(pliste->age>intervalle.debut && pliste->age<intervalle.fin){
 		    if(filtre_type==1){ 
 					total_type+=pliste->stats_par_genre[i].conducteur;
 				}
@@ -152,7 +149,6 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 		    else if(filtre_type==3){ 
 					total_type+=pliste->stats_par_genre[i].pieton;
 	    	    }
-	    }
         }
         printf("  -> Type %d (tous genres) : %d impliqués\n", filtre_type, total_type);
         
@@ -163,7 +159,6 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
     	int total_homme=0; 
     	int total_femme=0; 
     	int total_non_révélé=0; 
-    	if(pliste->age>intervalle.debut && pliste->age<intervalle.fin){
 	    	if(filtre_genre==1){
 			total_homme=pliste->stats_par_genre[filtre_genre].conducteur+pliste->stats_par_genre[filtre_genre].passager+pliste->stats_par_genre[filtre_genre].pieton;
 			printf("  -> Hommes (tous types) : %d impliqués\n", total_homme);
@@ -176,13 +171,11 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 			total_non_révélé=pliste->stats_par_genre[filtre_genre].conducteur+pliste->stats_par_genre[filtre_genre].passager+pliste->stats_par_genre[filtre_genre].pieton;
 			printf("  -> Non révélés (tous types) : %d impliqués\n", total_non_révélé);
 	    	}
-	}
     }
     
     // 5e cas : intersectionnalité (genre+type précis)
     else if(choix==5){
         int valeur=0;
-        if(pliste->age>intervalle.debut && pliste->age<intervalle.fin){
 		if (filtre_type==1){ 
 				valeur=pliste->stats_par_genre[filtre_genre].conducteur;
 			}
@@ -192,12 +185,11 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 		else{
 				valeur=pliste->stats_par_genre[filtre_genre].pieton;
 			}
-	}
         printf("  -> Filtre croisé (Genre %d, Type %d) : %d impliqués\n", filtre_genre, filtre_type, valeur);
     }
 }
 
-void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, Tranche* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
+void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 	if(choix==NULL || filtre_genre==NULL || filtre_type==NULL){ // verification des pointeurs
         return;
     }
@@ -216,16 +208,13 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, Tran
 		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
 	}
 	
-	// choix de la tranche d'age
-	
-	printf("Saisissez le début de la tranche d'âge que vous souhaitez consulter: \n"); 
-	scanf("%d", &(intervalle->debut)); 
-	printf("Saisissez la fin de la tranche d'âge que vous souhaitez consulter: \n"); 
-	scanf("%d", &(intervalle->fin) ); 
-	if(intervalle->debut<0 || intervalle->fin>120){
-		printf("intervalle invalide! \n"); 
+	// choix de l'intervalle
+	printf(" Saisir l'intervalle d'âge que vous voulez consulter: \n"); 
+	scanf("%d", intervalle); 
+	if(*intervalle<0 || *intervalle>100){
+		printf("intervalle invalide\n"); 
 		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
-	} 
+	}
 	
 	// Demande les filtres nécessaires selon le choix.
     if(*choix==3 || *choix==4 || *choix==5) {
@@ -304,25 +293,25 @@ int main(int argc, char** argv){
 	fclose(fi); 
 
 	//menu avc les filtres 
-	int choix, filtre_genre, filtre_type;
-	Tranche intervalle; 
+	int choix, filtre_genre, filtre_type, intervalle;
 	//initialisation par défaut
-	intervalle.debut=0; 
-	intervalle.fin=0; 
 	filtre_type=-1; 
 	filtre_genre=-1, 
 	choix=0; 
+	intervalle=0; 
 	// menu 
 	menu(pliste, &choix, &filtre_genre, &filtre_type, &intervalle); 
 	// affichage
 	printf("=== PYRAMIDE DES AGES ===\n");
-	printf(" Tranche d'âge: %d à %d ans\n", intervalle.debut, intervalle.fin);
-	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type,  intervalle); 
+	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type, intervalle); 
 	// liberation de la mémoire 
 	libererListe(pliste); 
 
     return 0; 
 }
+
+
+
 
 
 
