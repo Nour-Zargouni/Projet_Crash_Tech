@@ -95,6 +95,14 @@ int calculerTotalTranche(Compteurs* compteurs){// fonction qui calcule le nombre
 	return total;
 }
 
+void afficherBarre(float pourcentage) {
+    int longueur = (int)(pourcentage / 5);
+
+    for(int i = 0; i < longueur; i++) {
+        printf("#");
+    }
+}
+
 void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int filtre_type, int intervalle){ // affiche les statistiques cumulées d'une tranche d'âge
 	printf("\n== Tranche d'âge: %d à %d ans ==\n", compteurs->tranche_actuelle, compteurs->tranche_actuelle+intervalle-1); 
 	int total=calculerTotalTranche(compteurs); // va nous servir comme dénominateur pour calculer les pourcentages
@@ -105,9 +113,6 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 			if(total>0){// pour éviter de diviser par 0
 				float pourcentage=(float)total_genre/total*100; 	
 				printf("Genre %d : %.2f impliqués\n", i, pourcentage);
-			}
-			else{
-				printf("Genre %d: 0% impliqués\n); 
 			}
 		}
 	}
@@ -126,11 +131,6 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 			printf("Conducteurs : %.2f impliqués\n", (float)total_conducteur/total*100);
 			printf("Passagers : %.2f impliqués\n", (float)total_passager/total*100);
 			printf("Piétons : %.2f impliqués\n", (float)total_pieton/total*100);
-		}
-		else{
-			printf("Conducteurs : 0%\n");
-			printf("Passagers : 0%\n");
-			printf("Piétons : 0%\n");
 		}
 	}
 	
@@ -151,9 +151,6 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 		if(total>0){
 			printf("Type %d : %.2f impliqués\n", filtre_type, (float)total_type/total*100);
 		}
-		else{
-			printf("Type: %d : 0%\n", filtre_type);
-		}
 	}
 	
 	// 4e cas: un genre précis
@@ -162,17 +159,14 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 		total_genre=compteurs->stats_par_genre[filtre_genre].conducteur+compteurs->stats_par_genre[filtre_genre].passager+compteurs->stats_par_genre[filtre_genre].pieton; 
 		if(total>0){
 			if(filtre_genre==0){
-				printf("Non révélés: %.2f impliqués\n", (float)total_type/total*100); 
+				printf("Non révélés: %.2f impliqués\n", (float)total_genre/total*100); 
 			}
 			else if(filtre_genre==1){
-				printf("Hommes: %.2f impliqués\n", (float)total_type/total*100); 
+				printf("Hommes: %.2f impliqués\n", (float)total_genre/total*100); 
 			}
 			else if(filtre_genre==2){
-				printf("Femmes: %.2f impliqués\n", (float)total_type/total*100); 
+				printf("Femmes: %.2f impliqués\n", (float)total_genre/total*100); 
 			}
-		}
-		else{
-			printf("Genre: %d : 0%\n", filtre_genre);
 		}
 	}
 	
@@ -189,8 +183,8 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 				valeur=compteurs->stats_par_genre[filtre_genre].pieton;
 		}
 		if(total>0){
-			printf("  -> Filtre croisé (Genre %d, Type %d) : %.2f impliqués\n", filtre_genre, filtre_type, float)valeur/total*100);
-        	}
+			printf("  -> Filtre croisé (Genre %d, Type %d) : %.2f impliqués\n", filtre_genre, filtre_type, (float)valeur/total*100);
+		}
 	}
 }
 
@@ -208,13 +202,14 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
         
 	int debut=(pliste->age/intervalle)*intervalle; // Calcul du début de la tranche correspondant à l'âge du maillon actuel 
 	
+	// Appel récursif (du plus vieux au plus jeune)
+	afficherPyramideIntersection(pliste->suivant, choix, filtre_genre, filtre_type, intervalle, compteurs);
+	
 	// Initialisation de la tranche actuelle lors du premier appel
 	if(compteurs->tranche_actuelle==-1){
 		compteurs->tranche_actuelle=debut;
 	}
 	 
-	// Appel récursif (du plus vieux au plus jeune)
-	afficherPyramideIntersection(pliste->suivant, choix, filtre_genre, filtre_type, intervalle, compteurs);
 	
 	if(debut!=compteurs->tranche_actuelle){ // La tranche précédente est terminée
 		afficherStatsTranche(compteurs, choix, filtre_genre, filtre_type, intervalle); // affihage des stats de la tranche précédente 	
@@ -280,7 +275,7 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 				printf("0 - Non révélé \n"); 
 				printf(" Saisissez le genre que vous voulez consulter: \n");
 				scanf("%d", filtre_genre); 
-			}while(*filtre_genre<-1 || *filtre_genre>2); 
+			}while(*filtre_genre<0 || *filtre_genre>2); 
 		}
     		else{
 			printf("1 - Conducteur \n"); 
@@ -288,9 +283,9 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 			printf("3 - Piéton \n"); 
 			printf(" Saisissez le type d'usager que vous voulez consulter: \n");
 			scanf("%d", filtre_type); 
+			printf("0- Non révélé \n"); 
 			printf("1 - Homme \n"); 
 			printf("2 - Femme \n"); 
-			printf("3 - Non révélé \n"); 
 			printf(" Saisissez le genre que vous voulez consulter: \n");
 			scanf("%d", filtre_genre); 
 		}
@@ -357,19 +352,12 @@ int main(int argc, char** argv){
 	compteurs.tranche_actuelle=-1; 
 	printf("=== PYRAMIDE DES AGES ===\n");
 	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type, intervalle, &compteurs);
-	afficherStatsTranche(&compteurs, choix, filtre_genre, filtre_type, intervalle); // Affichage des statistiques de la dernière tranche d'âge, qui n'a pas été affichée car pas de changement de tranche détécté après le dernier maillon 
+	afficherStatsTranche(&compteurs, choix, filtre_genre, filtre_type, intervalle); // Affichage des statistiques de la dernière tranche d'âge, qui n'a pas été affichée car pas de changement de tranche détécté après le dernier maillon
 	// liberation de la mémoire 
 	libererListe(pliste); 
 
     return 0; 
 }
-
-
-
-
-
-
-
 
 
 
