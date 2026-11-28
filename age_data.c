@@ -374,10 +374,12 @@ int main(int argc, char** argv){
 	char temp[1000]; 
 	fgets(temp, 999, fi);
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-		int age=a-h;      
-		int genre=g;     
-		int type_usager=e;
-		pliste=insertCroissant(pliste, age, genre, type_usager);
+		if (h != 0) {  // si l'année de naissance est connue
+			int age=a-h;      
+			int genre=g;     
+			int type_usager=e;
+			pliste=insertCroissant(pliste, age, genre, type_usager);
+		}
 	}
 	fclose(fi); 
 
