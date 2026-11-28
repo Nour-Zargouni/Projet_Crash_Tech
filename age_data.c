@@ -157,7 +157,7 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 		}
 		if(total>0){
 			afficherBarre(((float)total_conducteur/total*100), "Conducteurs", VIOLET);
-    			afficherBarre(((float)total_conducteur/total*100), "Passagers", VERT);
+    			afficherBarre(((float)total_passager/total*100), "Passagers", VERT);
     			afficherBarre(((float)total_pieton/total*100), "Piétons", JAUNE);
 		}
 	}
