@@ -112,13 +112,6 @@ void afficherBarre(float pourcentage, const char* nom, const char* couleur) {
     printf(RESET " %.2f %%\n", pourcentage);
 }
 
-/*void afficherBarre(float pourcentage) {
-    int longueur = (int)(pourcentage / 5);
-
-    for(int i = 0; i < longueur; i++) {
-        printf("#");
-    }
-}*/
 
 void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int filtre_type, int intervalle){ // affiche les statistiques cumulées d'une tranche d'âge
 
@@ -156,9 +149,9 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 			total_pieton+=compteurs->stats_par_genre[i].pieton; 
 		}
 		if(total>0){
-			afficherBarre(((float)total_conducteur/total*100), "Conducteurs", VIOLET);
-    			afficherBarre(((float)total_passager/total*100), "Passagers", VERT);
-    			afficherBarre(((float)total_pieton/total*100), "Piétons", JAUNE);
+			afficherBarre(((float)total_conducteur/(total)*100), "Conducteurs", VIOLET);
+    			afficherBarre(((float)total_passager/(total)*100), "Passagers", VERT);
+    			afficherBarre(((float)total_pieton/(total)*100), "Piétons", JAUNE);
 		}
 	}
 	
@@ -360,25 +353,25 @@ void afficheListe(Chainon *pliste){
 
 }
 int main(int argc, char** argv){
-	if(argc!=3){
+	if(argc!=3){ // ajt des securités pour verifier que ce qu'on ecrit quand on execute est juste 
 		printf("erreur dans le nombre d'argument"); 
 		exit(1); 
 	}
     Chainon* pliste=NULL;
-	FILE* fi=fopen("test2,csv.csv", "r"); 
+	FILE* fi=fopen("cy_crash.csv", "r"); 
 	if(fi==NULL){
 		printf("erreur ouverture fichier");
 		exit(2); 
 	}
-	int a,b,c,d,e,f,g,h,i; 
+	int a,b,c,d,e,f,g,h,i;
 	char temp[1000]; 
 	fgets(temp, 999, fi);
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-		if (h != 0) {  // si l'année de naissance est connue
-			int age=a-h;      
-			int genre=g;     
-			int type_usager=e;
-			pliste=insertCroissant(pliste, age, genre, type_usager);
+		int age=a-h;      
+		int genre=g;     
+		int type_usager=e;
+		if (age >= 0 && age <= 130) { // On filtre les âges valides uniquement
+			pliste = insertCroissant(pliste, age, genre, type_usager);
 		}
 	}
 	fclose(fi); 
@@ -410,6 +403,4 @@ int main(int argc, char** argv){
 
     return 0; 
 }
-
-
 
