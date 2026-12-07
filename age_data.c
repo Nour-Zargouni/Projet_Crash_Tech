@@ -1,5 +1,4 @@
-
-
+#include"age_data.h"
 
 Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
 	Chainon* nouveau=malloc(sizeof(Chainon)); 
