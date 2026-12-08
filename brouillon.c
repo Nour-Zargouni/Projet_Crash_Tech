@@ -1,362 +1,263 @@
 // faire un buffer
 
-typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans l'accident 
-	int conducteur;
-	int passager;
-	int pieton;
-}StatsUsagers; 
+#include<stdio.h>
+#include<stdlib.h>
 
-typedef struct chainon{ // nb d'âges pas connu donc liste chainée + pratique 
-	int age; 
-	/* tableau de stats par genre pour pouvoir avoir l'interectionnalité de l'âge et du type d'usager si demandé
-	indice 1: homme
-	indice 2: femme
-	indice 0: non révélé */
-	StatsUsagers stats_par_genre[3]; //ex: stats_par_genre[1].passager= hommes qui sont passagers
-	struct chainon* suivant; 
-}Chainon; // stocke les stats d'un âge précis 
+typedef struct victime{ // Représente une victime associé à un véhicule (maillon d'une liste chainée de victimes)
+	int age; // Age=-1 si absent ou incohérent
+	int type_victime; 
+	int severite; 
+	int genre; 
+	struct victime* suivant; 
+}Victime; 
 
-// Structure permettant de stocker temporairement les statistiques cumulées pour une tranche d'âge et de mémoriser la tranche actuellement traitée lors du parcours récursif de la liste chaînée.
-typedef struct {
-	StatsUsagers stats_par_genre[3]; 
-	int tranche_actuelle; // Début de la tranche actuellement traitée
-} Compteurs;
+typedef struct vehicule{ // Représente un véhicule impliqué dans un accident (maillon d'une liste chaînée de véhicules)
+	Victime* liste_victime; // Pointeur vers la tête de la liste des victimes de ce véhicule
+	int vehicule_id; 
+	int type_trajet; 
+	struct vehicule* suivant;
+}Vehicule;
 
-Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
-	Chainon* nouveau=malloc(sizeof(Chainon)); 
-	if(nouveau==NULL){
-		exit(5); 
-	}
-	nouveau->age=age; 
-	for(int i = 0; i < 3; i++) { // initialise toutes les cases à zéro 
-		nouveau->stats_par_genre[i].conducteur=0;
-		nouveau->stats_par_genre[i].passager=0;
-		nouveau->stats_par_genre[i].pieton=0;
-	}
-	nouveau->suivant=NULL; 
-	return nouveau; 
-	}
+typedef struct arbre{ // Représente un nœud de l'AVL correspondant à un accident unique
+	Vehicule* liste_vehicule; // Pointeur vers la tête de la liste chaînée des véhicules de cet accident
+	long long accident_id; // Clé unique qui combine année et ID collision
+	struct arbre* fg;
+	struct arbre* fd; 
+	int eq;
+}Arbre; 
 
+typedef Arbre* pArbre;
 
-void incrementerStats(StatsUsagers stats[], int type_usager, int genre){ // procédure permettant d'incrémenter les types d'usagers en fonction de leur genre
-	if (type_usager==1) {
-		stats[genre].conducteur++;
-	}   
-	else if (type_usager==2) {
-		stats[genre].passager++;
+pArbre creationArbre(long long accident_id){ // Alloue et initialise un nouveau nœud de l'AVL pour un accident donné
+	pArbre n=malloc(sizeof(Arbre)); 
+	if(n==NULL){
+	    printf("Erreur allocation memoire\n");
+		exit(1); 
 	}
-	else if (type_usager==3) {
-		stats[genre].pieton++;
-	}
+	n->accident_id=accident_id; 
+	n->liste_vehicule=NULL; 
+	n->fg=NULL; 
+	n->fd=NULL; 
+	n->eq=0; 
+	return n;
 }
 
-Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager){ // permet d'insérer chaque chaînon correspondant à un age dans l'ordre croisant pour facilité l'affichage de la pyramide des âges
-   // liste vide ou âge plus petit que la tête de liste
-    if(pliste==NULL || age<pliste->age){
-        Chainon* nouveau = creationChainon(age);
-        incrementerStats(nouveau->stats_par_genre, type_usager, genre);
-       
-        nouveau->suivant = pliste;
-        return nouveau; // Devient la nouvelle tête
-    }
 
-    // si l'âge existe déjà en tête de liste
-    if (pliste->age==age) {
-        incrementerStats(pliste->stats_par_genre, type_usager, genre);
-        return pliste;
+int max(int a, int b, int c){ // Renvoie la plus grande valeur parmi trois entiers 
+    int max=a;
+    if(b>max){
+        max=b;
     }
-
-    // on parcours de la liste pour trouver la bonne position
-    Chainon* p1=pliste; 
-    while (p1->suivant != NULL && p1->suivant->age < age) {
-        p1=p1->suivant; 
+    if(c>max){
+        max=c;
     }
-
-    // on regarde si l'âge existe déjà sur le chaînon suivant
-    if (p1->suivant!=NULL && p1->suivant->age==age) {
-        incrementerStats(p1->suivant->stats_par_genre, type_usager, genre);
-        return pliste;
-    }
-	// s'il n'existe pas, on crée le nouveau chaînon et on l'insère après p1
-    Chainon* nouveau = creationChainon(age);
-    incrementerStats(nouveau->stats_par_genre, type_usager, genre);
-    
-    nouveau->suivant = p1->suivant;
-    p1->suivant = nouveau;
-
-    return pliste;
+    return max;
 }
 
-int calculerTotalTranche(Compteurs* compteurs){// fonction qui calcule le nombre total d'impliqués dans un tranche d'âge 
-	int total=0;
-	for(int i=0; i<3; i++){
-		total+=compteurs->stats_par_genre[i].conducteur+compteurs->stats_par_genre[i].passager+compteurs->stats_par_genre[i].pieton; 
-	}
-	return total;
-}
-
-void afficherBarre(float pourcentage) {
-    int longueur = (int)(pourcentage / 5);
-
-    for(int i = 0; i < longueur; i++) {
-        printf("#");
+int min(int a, int b, int c){ // Renvoie la plus petite valeur parmi trois entiers
+    int min=a;
+    if(b<min){
+        min=b;
     }
+    if(c<min){
+        min=c;
+    }
+    return min;
 }
 
-void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int filtre_type, int intervalle){ // affiche les statistiques cumulées d'une tranche d'âge
-	printf("\n== Tranche d'âge: %d à %d ans ==\n", compteurs->tranche_actuelle, compteurs->tranche_actuelle+intervalle-1); 
-	int total=calculerTotalTranche(compteurs); // va nous servir comme dénominateur pour calculer les pourcentages
-	// 1er cas: stats par genre 
-	if(choix==1){
-		for(int i=0; i<3; i++){
-			int total_genre=compteurs->stats_par_genre[i].conducteur+compteurs->stats_par_genre[i].passager+compteurs->stats_par_genre[i].pieton;
-			if(total>0){// pour éviter de diviser par 0
-				float pourcentage=(float)total_genre/total*100; 	
-				printf("Genre %d : %.2f impliqués\n", i, pourcentage);
-			}
-		}
-	}
+pArbre rotationDroite(pArbre a){ // rotation droite autour du nœud 'a' pour rétablir l'équilibre de l'AVL
+	int eq_a, eq_p; 
+	pArbre pivot=a->fg; 
+	a->fg=pivot->fd;
+	pivot->fd=a; 
+	eq_a=a->eq; 
+	eq_p=pivot->eq; 
+	a->eq=eq_a-min(eq_p, 0, 0)+1; 
+	pivot->eq=max(eq_a+2, eq_a+(eq_p+2), eq_p+1); 
+	a=pivot; 
+	return a;  
+}
+
+pArbre rotationGauche(pArbre a){ // rotation gauche autour du nœud 'a' pour rétablir l'équilibre de l'AVL
+	int eq_a, eq_p; 
+	pArbre pivot=a->fd; 
+	a->fd=pivot->fg;
+	pivot->fg=a; 
+	eq_a=a->eq; 
+	eq_p=pivot->eq; 
+	a->eq=eq_a-max(eq_p, 0, 0)-1; 
+	pivot->eq=min(eq_a-2, eq_a+(eq_p-2), eq_p-1); 
+	a=pivot; 
+	return a;  
+}
+
+pArbre doubleRotationDroite(pArbre a){ // double rotation droite pour corriger un déséquilibre en "coude" à gauche
 	
-	// 2e cas: stats par type d'usager
-	else if(choix==2){
-		int total_conducteur=0; 
-		int total_passager=0; 
-		int total_pieton=0; 
-		for(int i=0; i<3; i++){
-			total_conducteur+=compteurs->stats_par_genre[i].conducteur; 
-			total_passager+=compteurs->stats_par_genre[i].passager; 
-			total_pieton+=compteurs->stats_par_genre[i].pieton; 
-		}
-		if(total>0){
-			printf("Conducteurs : %.2f impliqués\n", (float)total_conducteur/total*100);
-			printf("Passagers : %.2f impliqués\n", (float)total_passager/total*100);
-			printf("Piétons : %.2f impliqués\n", (float)total_pieton/total*100);
-		}
-	}
-	
-	//3e cas: un type précis
-	else if(choix==3){
-		int total_type=0; 
-		for(int i=0; i<3; i++){
-			if(filtre_type==1){
-				total_type+=compteurs->stats_par_genre[i].conducteur; 
-			}
-			if(filtre_type==2){
-				total_type+=compteurs->stats_par_genre[i].passager; 
-			}
-			if(filtre_type==3){
-				total_type+=compteurs->stats_par_genre[i].pieton; 
-			}	
-		}
-		if(total>0){
-			printf("Type %d : %.2f impliqués\n", filtre_type, (float)total_type/total*100);
-		}
-	}
-	
-	// 4e cas: un genre précis
-	else if(choix==4){
-		int total_genre=0; 
-		total_genre=compteurs->stats_par_genre[filtre_genre].conducteur+compteurs->stats_par_genre[filtre_genre].passager+compteurs->stats_par_genre[filtre_genre].pieton; 
-		if(total>0){
-			if(filtre_genre==0){
-				printf("Non révélés: %.2f impliqués\n", (float)total_genre/total*100); 
-			}
-			else if(filtre_genre==1){
-				printf("Hommes: %.2f impliqués\n", (float)total_genre/total*100); 
-			}
-			else if(filtre_genre==2){
-				printf("Femmes: %.2f impliqués\n", (float)total_genre/total*100); 
-			}
-		}
-	}
-	
-	//5e cas: intersection entre genre et type d'usager précis 
-	else if(choix==5){
-		int valeur=0;
-		if (filtre_type==1){ 
-				valeur=compteurs->stats_par_genre[filtre_genre].conducteur;
-		}
-		else if(filtre_type==2){ 
-				valeur=compteurs->stats_par_genre[filtre_genre].passager;
+	a->fg=rotationGauche(a->fg); 
+	a=rotationDroite(a); 
+	return a; 
+}
+
+pArbre doubleRotationGauche(pArbre a){ // double rotation gauche pour corriger un déséquilibre en "coude" à droite
+	a->fd=rotationDroite(a->fd); 
+	a=rotationGauche(a); 
+	return a; 
+}
+
+pArbre equilibrage(pArbre a){ // Vérifie l'équilibre et applique la rotation adaptée
+	if(a->eq==-2){
+		if(a->fg->eq== 1){
+			a=doubleRotationDroite(a); 
 		}
 		else{
-				valeur=compteurs->stats_par_genre[filtre_genre].pieton;
-		}
-		if(total>0){
-			printf("  -> Filtre croisé (Genre %d, Type %d) : %.2f impliqués\n", filtre_genre, filtre_type, (float)valeur/total*100);
+			a=rotationDroite(a); 
 		}
 	}
+	else if(a->eq==2){
+		a=a->fd->eq== -1 ? doubleRotationGauche(a) : rotationGauche(a); 
+	}
+	return a; 
 }
 
-void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, int intervalle, Compteurs* compteurs) { //parcourt récursivement la liste chaînée, regroupe les statistiques par tranche d'âge et déclenche leur affichage.
-	
-	// choix: par genre=1, par type d'usager=2, par type précis=3, par genre précis=4, intersection entre genre et type précis=5
-	// filtre_genre: pas de filtre=-1, homme=1, femme=2, non révélé=0
-	//filtre_type: pas de filtre=-1, conducteur=1, passager=2, piéton=3
-	// intervalle d'âge pour lequel on va consulter les données pour chaque âge 
-    
-	// Condition d'arrêt
-	if (pliste==NULL){
-        	return;
+pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) {
+    if (a == NULL) {
+        *h = 1;
+        return creationArbre(accident_id);
+    }
+
+    if (accident_id < a->accident_id) {
+        a->fg = insertAVL_rec(a->fg, accident_id, h);
+        if (*h != 0) {
+            *h = -(*h);
         }
-        
-	int debut=(pliste->age/intervalle)*intervalle; // Calcul du début de la tranche correspondant à l'âge du maillon actuel 
-	
-	// Appel récursif (du plus vieux au plus jeune)
-	afficherPyramideIntersection(pliste->suivant, choix, filtre_genre, filtre_type, intervalle, compteurs);
-	
-	// Initialisation de la tranche actuelle lors du premier appel
-	if(compteurs->tranche_actuelle==-1){
-		compteurs->tranche_actuelle=debut;
-	}
-	 
-	
-	if(debut!=compteurs->tranche_actuelle){ // La tranche précédente est terminée
-		afficherStatsTranche(compteurs, choix, filtre_genre, filtre_type, intervalle); // affihage des stats de la tranche précédente 	
-	for(int i=0; i<3; i++) { // Réinitialisation des compteurs pour la nouvelle tranche
-		compteurs->stats_par_genre[i].conducteur=0;
-		compteurs->stats_par_genre[i].passager=0;
-		compteurs->stats_par_genre[i].pieton=0;
-	}
-	compteurs->tranche_actuelle = debut;   // Mise à jour de la tranche actuelle
-	}
-	// Cumul des statistiques du maillon actuel dans la tranche d'âge
-	for(int i=0; i<3; i++){
-		compteurs->stats_par_genre[i].conducteur+=pliste->stats_par_genre[i].conducteur;
-		compteurs->stats_par_genre[i].passager+=pliste->stats_par_genre[i].passager;
-		compteurs->stats_par_genre[i].pieton+=pliste->stats_par_genre[i].pieton;
-	}
-}
-
-void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
-	if(choix==NULL || filtre_genre==NULL || filtre_type==NULL || intervalle==NULL){ // verification des pointeurs
-        return;
+    } else if (accident_id > a->accident_id) {
+        a->fd = insertAVL_rec(a->fd, accident_id, h);
+    } else {
+        *h = 0;
+        return a;
     }
-    // Affiche les choix possibles.
-	printf("\n===== MENU PYRAMIDE DES AGES =====\n");
-	printf("1 - Statistiques par genre\n");
-	printf("2 - Statistiques par type d'usager\n");
-	printf("3 - Un type d'usager precis\n");
-	printf("4 - Un genre precis\n");
-	printf("5 - Intersection genre et type\n");
-	printf("Votre choix : ");
-    // est ce qu'iol faut verifier le cas où l'utilisateur saisie un caractère 
-	scanf("%d", choix); // Récupère la saisie de l'utilisateur
-	if(*choix<0 || *choix>5){  // Vérifie que la saisie est valide.
-		printf(" Errreur, choix invalide\n"); 
-		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
-		return; 
-	}
-	
-	// choix de l'intervalle
-	printf(" Saisir l'intervalle d'âge que vous voulez consulter: \n"); 
-	scanf("%d", intervalle); 
-	if(*intervalle<=0 || *intervalle>100){
-		printf("intervalle invalide\n"); 
-		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
-		return; 
-	}
-	
-	// Demande les filtres nécessaires selon le choix.
-    if(*choix==3 || *choix==4 || *choix==5) {
-		if(*choix==3){
-			do{
-			printf("1 - Conducteur \n"); 
-			printf("2 - Passager \n"); 
-			printf("3 - Piéton \n"); 
-			printf(" Saisissez le type d'usager que vous voulez consulter: \n");
-			scanf("%d", filtre_type); 
-			}while(*filtre_type==0 || *filtre_type<-1 || *filtre_type>3); 
-		}
-		else if(*choix==4){
-			do{
-				printf("1 - Homme \n"); 
-				printf("2 - Femme \n"); 
-				printf("0 - Non révélé \n"); 
-				printf(" Saisissez le genre que vous voulez consulter: \n");
-				scanf("%d", filtre_genre); 
-			}while(*filtre_genre<0 || *filtre_genre>2); 
-		}
-    		else{
-			printf("1 - Conducteur \n"); 
-			printf("2 - Passager \n"); 
-			printf("3 - Piéton \n"); 
-			printf(" Saisissez le type d'usager que vous voulez consulter: \n");
-			scanf("%d", filtre_type); 
-			printf("0- Non révélé \n"); 
-			printf("1 - Homme \n"); 
-			printf("2 - Femme \n"); 
-			printf(" Saisissez le genre que vous voulez consulter: \n");
-			scanf("%d", filtre_genre); 
-		}
-			
-	}
-	printf(" \n"); 
+
+    if (*h != 0) {
+        a->eq += *h;
+        a = equilibrage(a);
+        if (a->eq == 0) {
+            *h = 0;
+        } else {
+            *h = 1;
+        }
+    }
+
+    return a;
 }
 
-void libererListe(Chainon* pliste) { // procédure permettant de libérer la mémoire alloué
-    Chainon* p1=pliste;
-    while(p1!=NULL) {
-        Chainon* tmp=p1;
+/*parcourt l'AVL pour retrouver le nœud correspondant à "accident_id".
+ Renvoie un pointeur vers ce nœud s'il existe, ou NULL s'il n'est pas dans l'arbre.*/
+pArbre rechercherAccident(pArbre a, long long accident_id) {
+    while (a != NULL) {
+        if (accident_id < a->accident_id) {
+            a = a->fg; 
+        } else if (accident_id > a->accident_id) {
+            a = a->fd;
+        } else {
+            return a;  // Accident trouvé : on renvoie son adresse
+        }
+    }
+    return NULL; // Aucun accident trouvé avec cet identifiant
+}
+
+/* alloue en mémoire un nouveau chaînon "Vehicule" et initialise ses champs.
+Renvoie l'adresse du véhicule nouvellement créé.*/
+Vehicule* creationVehicule(int vehicule_id, int type_trajet) {
+    Vehicule* v=malloc(sizeof(Vehicule));
+    if (v==NULL) {
+        printf("Erreur allocation memoire vehicule\n");
+        exit(4);
+    }
+    v->vehicule_id=vehicule_id;
+    v->type_trajet=type_trajet;
+    v->liste_victime=NULL;
+    v->suivant=NULL;       
+    return v;
+}
+
+/*vérifie si "vehicule_id" est déjà présent dans la liste des véhicules de l'accident.
+S'il existe déjà? renvoie ce véhicule sans créer de doublon
+Sinon, appelle creationVehicule(), l'ajoute à la liste de l'accident, et le renvoie*/
+Vehicule* AjouterVehicule(pArbre accident, int vehicule_id, int type_trajet) {
+    Vehicule* p1=accident->liste_vehicule;
+    while(p1!=NULL){
+        if(p1->vehicule_id==vehicule_id){
+            return p1; // Le véhicule existe déjà dans cet accident
+        }
         p1=p1->suivant;
-        free(tmp); // On libère le chaînon actuel
     }
+    // Le véhicule n'était pas encore dans la liste : on le crée et on l'insère en tête
+    Vehicule* nouveau=creationVehicule(vehicule_id, type_trajet);
+    nouveau->suivant=accident->liste_vehicule;
+    accident->liste_vehicule = nouveau;
+    return nouveau;
 }
 
-
-void afficheListe(Chainon *pliste){
-	while(pliste!=NULL){
-	printf("\n age :%d  conducteur homme : %d \n", pliste->age, pliste->stats_par_genre[1].conducteur);
-	pliste=pliste->suivant;
-	}
-
+Victime* creationVictime(int age, int type_victime, int severite, int genre) {
+    Victime* vic=malloc(sizeof(Victime));
+    if (vic==NULL) {
+        printf("Erreur allocation memoire victime\n");
+        exit(1);
+    }
+    vic->age=age;
+    vic->type_victime=type_victime;
+    vic->severite=severite;
+    vic->genre=genre;
+    vic->suivant=NULL;
+    return vic;
 }
+
+void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre) {
+    Victime* nouvelle=creationVictime(age, type_victime, severite, genre);
+    nouvelle->suivant=vehicule->liste_victime;
+    vehicule->liste_victime=nouvelle;
+}
+
 int main(int argc, char** argv){
-	if(argc!=3){
+	if(argc!=3){ // ajt des securités pour verifier que ce qu'on ecrit quand on execute est juste 
 		printf("erreur dans le nombre d'argument"); 
 		exit(1); 
 	}
-    Chainon* pliste=NULL;
-	FILE* fi=fopen("test2,csv.csv", "r"); 
+	pArbre pliste=NULL; // arbre vide
+	FILE* fi=fopen(argv[2], "r"); // faire ca dans les autres modes 
 	if(fi==NULL){
 		printf("erreur ouverture fichier");
 		exit(2); 
 	}
-	int a,b,c,d,e,f,g,h,i; 
+	
+	int a,b,c,d,e,f,g,h,i;
 	char temp[1000]; 
-	fgets(temp, 999, fi);
+	if (fgets(temp, 999, fi)==NULL) { // faire ca dans les autres modes 
+        printf("Erreur : fichier vide ou illisible\n");
+        fclose(fi);
+        exit(3);
+    }
+	int j=0; 
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-		int age=a-h;      
-		int genre=g;     
-		int type_usager=e;
-		pliste=insertCroissant(pliste, age, genre, type_usager);
+		 long long accident_id = (long long)a*100000000LL+(long long)b;
+		 pliste=insertAVL_rec(pliste, accident_id, &j);
+		 pArbre accident = rechercherAccident(pliste, accident_id);
+		 if (accident!=NULL) {
+			Vehicule* v=AjouterVehicule(accident, c, i);
+		    int age;
+            int calcul_age = a - h;
+            if (h > 0 && calcul_age >= 0 && calcul_age <= 130) {
+                age = calcul_age;
+            }
+            else{
+                age = -1; // Age non renseigne ou incoherent
+            }
+			ajouterVictime(v, age, e, f, g);
+		}
 	}
 	fclose(fi); 
-
-	//menu avc les filtres 
-	int choix, filtre_genre, filtre_type, intervalle;
-	//initialisation par défaut
-	filtre_type=-1; 
-	filtre_genre=-1, 
-	choix=0; 
-	intervalle=0; 
-	// menu 
-	menu(pliste, &choix, &filtre_genre, &filtre_type, &intervalle); 
-	// affichage
-	Compteurs compteurs; 
-	for(int i = 0; i < 3; i++) { // initialise toutes les cases à zéro 
-		compteurs.stats_par_genre[i].conducteur=0;
-		compteurs.stats_par_genre[i].passager=0;
-		compteurs.stats_par_genre[i].pieton=0;
-        }
-	compteurs.tranche_actuelle=-1; 
-	printf("=== PYRAMIDE DES AGES ===\n");
-	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type, intervalle, &compteurs);
-	afficherStatsTranche(&compteurs, choix, filtre_genre, filtre_type, intervalle); // Affichage des statistiques de la dernière tranche d'âge, qui n'a pas été affichée car pas de changement de tranche détécté après le dernier maillon
-	// liberation de la mémoire 
-	libererListe(pliste); 
-
-    return 0; 
+	
+	return 0; 
 }
 
 
