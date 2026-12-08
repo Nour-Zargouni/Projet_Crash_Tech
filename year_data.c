@@ -1,6 +1,7 @@
 // verifier tt les securite
 // verifier d'avoir tt free et close le fichier
 // tt bien commenter
+// ajt buffer
 
 #include"year_data.h"
 
