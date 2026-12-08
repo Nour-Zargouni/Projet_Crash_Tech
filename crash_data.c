@@ -1,3 +1,6 @@
+// verifier securité
+// ajt buffer
+// vider la memoire 
 #include<stdio.h>
 #include<stdlib.h>
 
