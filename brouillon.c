@@ -1,7 +1,26 @@
 // faire un buffer
+int main(int argc, char ** argv){
+	if(strcmp(argv[1],"YEAR_DATA")==0){
+		mode_crash_data(argv[2]);
+	}
+
+}
+
+// buffer avant chque scanf
+// si pas de victimes afficher juste 0
+// faire une boucle pour redemander a l'utilisateur (il quitte quand il appuiesur 0)
+// verifier qu'on a pas ecrit n'importe quoi pour les != argv
+// faire un .h pour les bibli et on enleve les bibli de tt les autres .h 
+// rajt securité pour le fichier 
+// faire en sorte que quand on ecrit n'importe quoi quand on execute ca fasse pas une erreur de segmentation (saisissez l'année que vous voulez consulter: ukjh g i Erreur de segmentation) 
+
 
 #include<stdio.h>
 #include<stdlib.h>
+
+void buffer(){
+
+}
 
 typedef struct victime{ // Représente une victime associé à un véhicule (maillon d'une liste chainée de victimes)
 	int age; // Age=-1 si absent ou incohérent
@@ -20,7 +39,7 @@ typedef struct vehicule{ // Représente un véhicule impliqué dans un accident 
 
 typedef struct arbre{ // Représente un nœud de l'AVL correspondant à un accident unique
 	Vehicule* liste_vehicule; // Pointeur vers la tête de la liste chaînée des véhicules de cet accident
-	long long accident_id; // Clé unique qui combine année et ID collision
+	long long accident_id; // Clé unique qui combine année et collision_id
 	struct arbre* fg;
 	struct arbre* fd; 
 	int eq;
@@ -150,8 +169,8 @@ pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) { //// Insère un 
 }
 
 pArbre rechercherAccident(pArbre a, long long accident_id) { // Recherche un accident dans l'AVL à partir de sa clé unique 'accident_id'
-    while (a != NULL) {
-        if (accident_id < a->accident_id) {
+    while (a!=NULL) {
+        if(accident_id<a->accident_id) {
             a = a->fg; 
         } else if (accident_id > a->accident_id) {
             a = a->fd;
@@ -175,17 +194,18 @@ Vehicule* creationVehicule(int vehicule_id, int type_trajet) { // Alloue dynamiq
     return v;
 }
 
-Vehicule* AjouterVehicule(pArbre accident, int vehicule_id, int type_trajet) { // Recherche un véhicule par son identifiant dans l'accident ; s'il existe déjà, le renvoie sans doublon, sinon le crée et l'insère en tête de la liste des véhicules de l'accident.
-    while(p1!=NULL){
-        if(p1->vehicule_id==vehicule_id){
-            return p1; // Le véhicule existe déjà dans cet accident
+Vehicule* AjouterVehicule(pArbre pliste, int vehicule_id, int type_trajet) { // Recherche un véhicule par son identifiant dans l'accident ; s'il existe déjà, le renvoie sans doublon, sinon le crée et l'insère en tête de la liste des véhicules de l'accident.
+    pArbre p1=pliste; 
+    while(p1->liste_vehicule!=NULL){
+        if(p1->liste_vehicule->vehicule_id==vehicule_id){
+            return p1->liste_vehicule; // Le véhicule existe déjà dans cet accident
         }
-        p1=p1->suivant;
+        p1->liste_vehicule=p1->liste->vehicule->suivant;
     }
     // Le véhicule n'était pas encore dans la liste: on le crée et on l'insère en tête
     Vehicule* nouveau=creationVehicule(vehicule_id, type_trajet);
-    nouveau->suivant=accident->liste_vehicule;
-    accident->liste_vehicule = nouveau;
+    nouveau->suivant=p1->liste_vehicule;
+    p1->liste_vehicule=nouveau;
     return nouveau;
 }
 
@@ -204,11 +224,167 @@ Victime* creationVictime(int age, int type_victime, int severite, int genre) { /
 }
 
 void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre) { // Crée une nouvelle victime et l'insère en tête de la liste chaînée des victimes du véhicule
-    Victime* nouvelle=creationVictime(age, type_victime, severite, genre);
-    nouvelle->suivant=vehicule->liste_victime;
-    vehicule->liste_victime=nouvelle;
+    Victime* n=creationVictime(age, type_victime, severite, genre);
+    n->suivant=vehicule->liste_victime;
+    vehicule->liste_victime=n;
 }
 
+
+/*void mode_crash_data(char* nom_fichier){
+pArbre pliste=NULL; // Initialisation d'un AVL vide
+	FILE* fi=fopen(nom_fichier, "r"); // faire ca dans les autres modes 
+	if(fi==NULL){
+		printf("erreur ouverture fichier");
+		exit(2); 
+	}
+	
+	int a,b,c,d,e,f,g,h,i; // Variables correspondant aux colonnes lues sur chaque ligne du CSV (rajt dans les autres modes)
+	char temp[1000]; 
+	if (fgets(temp, 999, fi)==NULL) { // faire ça dans les autres modes 
+        printf("Erreur : fichier vide ou illisible\n");
+        fclose(fi);
+        exit(3);
+    }
+	int j=0; // Indicateur de variation de hauteur utilisé par l'insertion AVL
+	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
+		 long long accident_id = (long long)a*100000000+(long long)b; // Clé unique combinant l'année et le collision_id
+		 pliste=insertAVL_rec(pliste, accident_id, &j);
+		 pArbre accident=rechercherAccident(pliste, accident_id); //récupération du noeud
+		 if (accident!=NULL) {
+			Vehicule* v=AjouterVehicule(accident, c, i);
+		}
+		    int age;
+            int calcul_age=a-h;
+            if (h>0 && a-h>=0 && calcul_age<=130) {
+                age=a-h;
+            }
+            else{
+                age=-1; // Age non renseigné ou incoherent
+            }
+			ajouterVictime(v, age, e, f, g);
+		}
+	}
+	fclose(fi);
+
+}*/
+
+
+void afficherVictime(Vehicule* v, int i){
+	printf(" Victime numéro %d: \n", i); 
+	if(v->liste_victime->age!=-1){
+		printf(" Age: %d, ", v->liste_victime->age); 
+	}
+	else{
+		printf(" Age incohérent ou absent, "); 
+	}
+	printf(" Genre:  "); 
+		switch case(v->liste_victime->genre){
+			case 1: printf("Homme, ");
+			break;
+			case 2: printf("Femme, ");
+			break;
+			default : printf("non renseigné \n");
+		}
+	printf("Severité de la blessure:  "); 
+		switch case(v->liste_victime->severite){
+			case 1: printf("Indemne, ");
+			break;
+			case 2: printf("Tué, ");
+			break;
+			case 3: printf("Blessé grave, ");
+			break;
+			case 4: printf("Blessé léger, ");
+			break;
+			default : printf("non renseigné \n");
+		}
+}
+
+void afficherAccident(pArbre pliste, long long accident_id){
+	if(pliste==NULL){
+		printf(" Pas d'accident enregistré\n"); 
+	}
+	printf(" Récapitulatif de l'accident recherché\n"); 
+	pArbre p1=pliste; 
+	while(p1!=NULL){
+		if(accident_id<p1->accident_id){
+			p1=p1->fg; 
+		}    
+		else if(accident_id>p1->accident_id){
+			p1=p1->fd; 
+		}
+		else{
+			printf(" Voici la liste de véhicule: \n"); 
+			Vehicule* v=p1->liste_vehicule; 
+			int i=1; 
+			while(v!=NULL){
+				printf(" Véhicule %d: véhicule_id: %d  type de trajet:", i, p1->liste_vehicule->vehicule_id);
+				switch case(p1->liste_vehicule->type){
+					case -1 :
+					case 0:  printf("non renseigné \n");
+					break;
+					case 1: printf("Domicile -> travail \n");
+					break;
+					case 2: printf("Domicile -> Ecole \n");
+					break;
+					case 3: printf("Courses \n");
+					break;
+					case 4: printf("Déplacement professionel \n");
+					break;
+					case 5: printf("Loisirs \n");
+					break;
+					default : printf(" autres  \n");
+					}
+					printf(" Voici la liste de victimes associé à ce véhicule: \n); 
+					afficherVictime(v, i); 
+					i++; 
+				}
+		}
+			return; 
+			p1=p1->suivant; 
+	}
+	printf(" Aucun accident ne correspond à la recherche \n
+}
+
+void menu(pArbre pliste){
+	int x,y; 
+	do{
+	printf(" Indiquer l'année de l'accident que vous voulez consulter: \n); 
+	scanf("%d", &x); 
+	}while(x<2005 || x>2024); 
+	do{
+	printf(" Indiquer le collision id de l'accident que vous voulez consulter: \n); 
+	scanf("%d", &y); 
+	}while(y<0); 
+	long long accident_id=(long long)x*100000000+(long long)y; 
+	afficherAccident(pliste, accident_id); 
+}
+
+void libererVictime(Victime* vic){
+	Victime *tmp=NULL; 
+	while(vic!=NULL){
+		tmp=vic; 
+		vic=vic->suivant; 
+		free(tmp); 
+	}
+}
+
+void libererVehicule(Vehicule* v){
+	Vehicule *tmp=NULL; 
+	while(v!=NULL){
+		tmp=v; 
+		v=v->suivant; 
+		free(tmp); 
+	}
+}
+
+void libererAvl(pArbre pliste){
+	pArbre tmp=NULL; 
+	while(pliste!=NULL){
+		tmp=pliste; 
+		pliste=pliste->suivant; 
+		free(tmp); 
+	}
+}
 int main(int argc, char** argv){
 	if(argc!=3){ // ajt des securités pour verifier que ce qu'on ecrit quand on execute est juste 
 		printf("erreur dans le nombre d'argument"); 
@@ -230,11 +406,12 @@ int main(int argc, char** argv){
     }
 	int j=0; // Indicateur de variation de hauteur utilisé par l'insertion AVL
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-		 long long accident_id = (long long)a*100000000LL+(long long)b; // Clé unique combinant l'année et le collision_id
+		 long long accident_id=(long long)a*100000000+(long long)b; // Clé unique combinant l'année et le collision_id
 		 pliste=insertAVL_rec(pliste, accident_id, &j);
-		 pArbre accident = rechercherAccident(pliste, accident_id); //récupération du noeud
+		 pArbre accident=rechercherAccident(pliste, accident_id); //récupération du noeud
 		 if (accident!=NULL) {
 			Vehicule* v=AjouterVehicule(accident, c, i);
+		}
 		    int age;
             int calcul_age=a-h;
             if (h>0 && a-h>=0 && calcul_age<=130) {
@@ -243,15 +420,16 @@ int main(int argc, char** argv){
             else{
                 age=-1; // Age non renseigné ou incoherent
             }
-			ajouterVictime(v, age, e, f, g);
+			Victime* vic=ajouterVictime(v, age, e, f, g);
 		}
 	}
 	fclose(fi); 
 	// menu 
-	// affichage 
+	menu(pliste); 
 	//liberation memoire
+	libererVictime(vic); 
+	libererVehicule(v); 
+	libererAvl(pliste); 
 	return 0; 
 }
-
-
 
