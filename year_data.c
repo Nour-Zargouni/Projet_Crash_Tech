@@ -2,6 +2,7 @@
 // verifier d'avoir tt free et close le fichier
 // tt bien commenter
 // ajt buffer
+// ajt void liberer
 
 #include"year_data.h"
 
