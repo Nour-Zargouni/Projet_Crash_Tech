@@ -92,7 +92,6 @@ pArbre rotationGauche(pArbre a){ // rotation gauche autour du nœud 'a' pour ré
 }
 
 pArbre doubleRotationDroite(pArbre a){ // double rotation droite pour corriger un déséquilibre en "coude" à gauche
-	
 	a->fg=rotationGauche(a->fg); 
 	a=rotationDroite(a); 
 	return a; 
@@ -106,7 +105,7 @@ pArbre doubleRotationGauche(pArbre a){ // double rotation gauche pour corriger u
 
 pArbre equilibrage(pArbre a){ // Vérifie l'équilibre et applique la rotation adaptée
 	if(a->eq==-2){
-		if(a->fg->eq== 1){
+		if(a->fg->eq==1){
 			a=doubleRotationDroite(a); 
 		}
 		else{
@@ -114,14 +113,14 @@ pArbre equilibrage(pArbre a){ // Vérifie l'équilibre et applique la rotation a
 		}
 	}
 	else if(a->eq==2){
-		a=a->fd->eq== -1 ? doubleRotationGauche(a) : rotationGauche(a); 
+		a=a->fd->eq==-1? doubleRotationGauche(a) : rotationGauche(a); 
 	}
 	return a; 
 }
 
-pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) {
+pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) { //// Insère un accident dans l'AVL grâce à sa clé 'accident_id' et rééquilibre l'arbre si besoin
     if (a == NULL) {
-        *h = 1;
+        *h = 1; // // 'h' indique si la hauteur du sous-arbre courant a augmenté (1) ou non (0)
         return creationArbre(accident_id);
     }
 
@@ -150,9 +149,7 @@ pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) {
     return a;
 }
 
-/*parcourt l'AVL pour retrouver le nœud correspondant à "accident_id".
- Renvoie un pointeur vers ce nœud s'il existe, ou NULL s'il n'est pas dans l'arbre.*/
-pArbre rechercherAccident(pArbre a, long long accident_id) {
+pArbre rechercherAccident(pArbre a, long long accident_id) { // Recherche un accident dans l'AVL à partir de sa clé unique 'accident_id'
     while (a != NULL) {
         if (accident_id < a->accident_id) {
             a = a->fg; 
@@ -165,9 +162,7 @@ pArbre rechercherAccident(pArbre a, long long accident_id) {
     return NULL; // Aucun accident trouvé avec cet identifiant
 }
 
-/* alloue en mémoire un nouveau chaînon "Vehicule" et initialise ses champs.
-Renvoie l'adresse du véhicule nouvellement créé.*/
-Vehicule* creationVehicule(int vehicule_id, int type_trajet) {
+Vehicule* creationVehicule(int vehicule_id, int type_trajet) { // Alloue dynamiquement un nouveau maillon Vehicule et initialise ses champs
     Vehicule* v=malloc(sizeof(Vehicule));
     if (v==NULL) {
         printf("Erreur allocation memoire vehicule\n");
@@ -180,25 +175,21 @@ Vehicule* creationVehicule(int vehicule_id, int type_trajet) {
     return v;
 }
 
-/*vérifie si "vehicule_id" est déjà présent dans la liste des véhicules de l'accident.
-S'il existe déjà? renvoie ce véhicule sans créer de doublon
-Sinon, appelle creationVehicule(), l'ajoute à la liste de l'accident, et le renvoie*/
-Vehicule* AjouterVehicule(pArbre accident, int vehicule_id, int type_trajet) {
-    Vehicule* p1=accident->liste_vehicule;
+Vehicule* AjouterVehicule(pArbre accident, int vehicule_id, int type_trajet) { // Recherche un véhicule par son identifiant dans l'accident ; s'il existe déjà, le renvoie sans doublon, sinon le crée et l'insère en tête de la liste des véhicules de l'accident.
     while(p1!=NULL){
         if(p1->vehicule_id==vehicule_id){
             return p1; // Le véhicule existe déjà dans cet accident
         }
         p1=p1->suivant;
     }
-    // Le véhicule n'était pas encore dans la liste : on le crée et on l'insère en tête
+    // Le véhicule n'était pas encore dans la liste: on le crée et on l'insère en tête
     Vehicule* nouveau=creationVehicule(vehicule_id, type_trajet);
     nouveau->suivant=accident->liste_vehicule;
     accident->liste_vehicule = nouveau;
     return nouveau;
 }
 
-Victime* creationVictime(int age, int type_victime, int severite, int genre) {
+Victime* creationVictime(int age, int type_victime, int severite, int genre) { // Alloue dynamiquement un nouveau maillon Victime et initialise ses champs
     Victime* vic=malloc(sizeof(Victime));
     if (vic==NULL) {
         printf("Erreur allocation memoire victime\n");
@@ -212,7 +203,7 @@ Victime* creationVictime(int age, int type_victime, int severite, int genre) {
     return vic;
 }
 
-void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre) {
+void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre) { // Crée une nouvelle victime et l'insère en tête de la liste chaînée des victimes du véhicule
     Victime* nouvelle=creationVictime(age, type_victime, severite, genre);
     nouvelle->suivant=vehicule->liste_victime;
     vehicule->liste_victime=nouvelle;
@@ -223,45 +214,44 @@ int main(int argc, char** argv){
 		printf("erreur dans le nombre d'argument"); 
 		exit(1); 
 	}
-	pArbre pliste=NULL; // arbre vide
+	pArbre pliste=NULL; // Initialisation d'un AVL vide
 	FILE* fi=fopen(argv[2], "r"); // faire ca dans les autres modes 
 	if(fi==NULL){
 		printf("erreur ouverture fichier");
 		exit(2); 
 	}
 	
-	int a,b,c,d,e,f,g,h,i;
+	int a,b,c,d,e,f,g,h,i; // Variables correspondant aux colonnes lues sur chaque ligne du CSV (rajt dans les autres modes)
 	char temp[1000]; 
-	if (fgets(temp, 999, fi)==NULL) { // faire ca dans les autres modes 
+	if (fgets(temp, 999, fi)==NULL) { // faire ça dans les autres modes 
         printf("Erreur : fichier vide ou illisible\n");
         fclose(fi);
         exit(3);
     }
-	int j=0; 
+	int j=0; // Indicateur de variation de hauteur utilisé par l'insertion AVL
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
-		 long long accident_id = (long long)a*100000000LL+(long long)b;
+		 long long accident_id = (long long)a*100000000LL+(long long)b; // Clé unique combinant l'année et le collision_id
 		 pliste=insertAVL_rec(pliste, accident_id, &j);
-		 pArbre accident = rechercherAccident(pliste, accident_id);
+		 pArbre accident = rechercherAccident(pliste, accident_id); //récupération du noeud
 		 if (accident!=NULL) {
 			Vehicule* v=AjouterVehicule(accident, c, i);
 		    int age;
-            int calcul_age = a - h;
-            if (h > 0 && calcul_age >= 0 && calcul_age <= 130) {
-                age = calcul_age;
+            int calcul_age=a-h;
+            if (h>0 && a-h>=0 && calcul_age<=130) {
+                age=a-h;
             }
             else{
-                age = -1; // Age non renseigne ou incoherent
+                age=-1; // Age non renseigné ou incoherent
             }
 			ajouterVictime(v, age, e, f, g);
 		}
 	}
 	fclose(fi); 
-	
+	// menu 
+	// affichage 
+	//liberation memoire
 	return 0; 
 }
-
-
-
 
 
 
