@@ -2,7 +2,7 @@
 // ajt buffer
 // vider memoire
 
-#include'biblio.h"
+#include"biblio.h"
 #include"age_data.h"
 
 void viderBuffer() { // Vide le buffer d'entrée (stdin) en lisant et ignorant tous les caractères restants
@@ -27,6 +27,9 @@ Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon c
 
 
 void incrementerStats(StatsUsagers stats[], int type_usager, int genre){ // procédure permettant d'incrémenter les types d'usagers en fonction de leur genre
+	if (stats==NULL || genre<0 || genre>2){
+    return;
+    }
 	if (type_usager==1) {
 		stats[genre].conducteur++;
 	}   
@@ -264,8 +267,14 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 	printf("4 - Un genre precis\n");
 	printf("5 - Intersection genre et type\n");
 	printf("Votre choix : ");
-    // est ce qu'iol faut verifier le cas où l'utilisateur saisie un caractère 
-	scanf("%d", choix); // Récupère la saisie de l'utilisateur
+    // Récupère la saisie de l'utilisateur
+	if (scanf("%d", choix)!=1) {
+	    printf("Erreur : veuillez entrer un nombre entier.\n");
+	    viderBuffer();
+	    *choix=-1;
+	} else {
+   		viderBuffer();
+	}
 	if(*choix<0 || *choix>5){  // Vérifie que la saisie est valide.
 		printf(" Errreur, choix invalide\n"); 
 		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
@@ -274,7 +283,14 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 	
 	// choix de l'intervalle
 	printf(" Saisir l'intervalle d'âge que vous voulez consulter: \n"); 
-	scanf("%d", intervalle); 
+	if(scanf("%d", intervalle)!=1) {
+	    printf("Erreur : veuillez entrer un nombre entier.\n");
+	    viderBuffer();
+	    *intervalle=0;
+	} 
+	else{
+    	viderBuffer();
+	}
 	if(*intervalle<=0 || *intervalle>100){
 		printf("intervalle invalide\n"); 
 		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
@@ -282,15 +298,21 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 	}
 	
 	// Demande les filtres nécessaires selon le choix.
-    if(*choix==3 || *choix==4 || *choix==5) {
 		if(*choix==3){
 			do{
 			printf("1 - Conducteur \n"); 
 			printf("2 - Passager \n"); 
 			printf("3 - Piéton \n"); 
 			printf(" Saisissez le type d'usager que vous voulez consulter: \n");
-			scanf("%d", filtre_type); 
-			}while(*filtre_type==0 || *filtre_type<-1 || *filtre_type>3); 
+			if (scanf("%d", filtre_type) != 1) {
+			    printf("Erreur : veuillez entrer un nombre entier.\n");
+			    viderBuffer();
+			    *filtre_type=-1;
+			} 
+			else {
+    			viderBuffer();
+			}
+			}while(*filtre_type<1 || *filtre_type>3); 
 		}
 		else if(*choix==4){
 			do{
@@ -298,23 +320,46 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 				printf("2 - Femme \n"); 
 				printf("0 - Non révélé \n"); 
 				printf(" Saisissez le genre que vous voulez consulter: \n");
-				scanf("%d", filtre_genre); 
+				if (scanf("%d", filtre_genre)!=1) {
+				    printf("Erreur : veuillez entrer un nombre entier.\n");
+				    viderBuffer();
+				    *filtre_genre=-1;
+				} 
+				else{
+    				viderBuffer();
+				}
 			}while(*filtre_genre<0 || *filtre_genre>2); 
 		}
     		else{
-			printf("1 - Conducteur \n"); 
-			printf("2 - Passager \n"); 
-			printf("3 - Piéton \n"); 
-			printf(" Saisissez le type d'usager que vous voulez consulter: \n");
-			scanf("%d", filtre_type); 
-			printf("0- Non révélé \n"); 
-			printf("1 - Homme \n"); 
-			printf("2 - Femme \n"); 
-			printf(" Saisissez le genre que vous voulez consulter: \n");
-			scanf("%d", filtre_genre); 
+				do{
+					printf("1 - Homme \n"); 
+					printf("2 - Femme \n"); 
+					printf("0 - Non révélé \n"); 
+					printf(" Saisissez le genre que vous voulez consulter: \n");
+					if (scanf("%d", filtre_genre)!=1) {
+					    printf("Erreur : veuillez entrer un nombre entier.\n");
+					    viderBuffer();
+					    *filtre_genre=-1;
+					} 
+					else{
+	    				viderBuffer();
+					}
+				}while(*filtre_genre<0 || *filtre_genre>2); 
+				do{
+					printf("1 - Conducteur \n"); 
+					printf("2 - Passager \n"); 
+					printf("3 - Piéton \n"); 
+					printf(" Saisissez le type d'usager que vous voulez consulter: \n");
+					if (scanf("%d", filtre_type) != 1) {
+					    printf("Erreur : veuillez entrer un nombre entier.\n");
+					    viderBuffer();
+					    *filtre_type=-1;
+					} 
+					else {
+		    			viderBuffer();
+					}
+					}while(*filtre_type<1 || *filtre_type>3); 			
 		}
-			
-	}
 	printf(" \n"); 
 }
 
