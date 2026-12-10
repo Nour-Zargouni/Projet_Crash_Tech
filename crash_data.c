@@ -311,10 +311,10 @@ void menu(pArbre pliste){
         printf("Saisissez l'annee que vous voulez consulter de 2005 à 2024 : ");
         scanf("%d", &x);
         viderBuffer(); // Nettoie le buffer après le scanf
-        if((scanf("%d", &x))!=1 || a<2005 || a>2024) {
+        if((scanf("%d", &x))!=1 || x<2005 || x>2024) {
             printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
         }
-        }while((scanf("%d", &x))!=1 || a<2005 || a>2024);
+        }while((scanf("%d", &x))!=1 || x<2005 || x>2024);
         viderBuffer(); 
 		
         // Saisie du collision_id
