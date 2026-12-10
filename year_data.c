@@ -22,6 +22,39 @@ void initialiserTab(Annee tab[]){ // initialise le tableau
 	}
 }
 
+void affichageAccueil1(){ // affichage de l'accueil
+    printf("\033[1;36m");
+    printf("\n");
+    printf("  ==================================================\n");
+    printf("                                                    \n");
+    printf("                 🚗  ROAD DATA  🚗                    \n");
+    printf("                                                    \n");
+    printf("  ==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;35m");
+    printf("\n          📊 STATISTIQUES DE SECURITE ROUTIERE\n");
+    printf("\033[0m");
+
+    printf("\033[1;33m");
+    printf("\n          🚦 Analyse des accidents de la route\n");
+    printf("\033[0m");
+
+    printf("\033[1;32m");
+    printf("\n          📅 Donnees disponibles : 2005 - 2024\n");
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n  ==================================================\n");
+    printf("\033[0m");
+
+    printf("\n            BIENVENUE SUR NOTRE PROGRAMME !\n");
+    printf("\n          🚘 Consultez les statistiques routieres\n");
+
+    printf("\033[1;36m");
+    printf("\n  ==================================================\n\n");
+    printf("\033[0m");
+}
 void afficherBilan1(Annee tab[], int indice, int x){
     printf("\n");
     // Titre du bilan
@@ -78,39 +111,7 @@ void afficherBilan1(Annee tab[], int indice, int x){
     printf("\033[0m");
 }
 
-void affichageAccueil1(){ // affichage de l'accueil
-    printf("\033[1;36m");
-    printf("\n");
-    printf("  ==================================================\n");
-    printf("                                                    \n");
-    printf("                 🚗  ROAD DATA  🚗                    \n");
-    printf("                                                    \n");
-    printf("  ==================================================\n");
-    printf("\033[0m");
 
-    printf("\033[1;35m");
-    printf("\n          📊 STATISTIQUES DE SECURITE ROUTIERE\n");
-    printf("\033[0m");
-
-    printf("\033[1;33m");
-    printf("\n          🚦 Analyse des accidents de la route\n");
-    printf("\033[0m");
-
-    printf("\033[1;32m");
-    printf("\n          📅 Donnees disponibles : 2005 - 2024\n");
-    printf("\033[0m");
-
-    printf("\033[1;36m");
-    printf("\n  ==================================================\n");
-    printf("\033[0m");
-
-    printf("\n            BIENVENUE SUR NOTRE PROGRAMME !\n");
-    printf("\n          🚘 Consultez les statistiques routieres\n");
-
-    printf("\033[1;36m");
-    printf("\n  ==================================================\n\n");
-    printf("\033[0m");
-}
 
 void lancerYearData(const char* nom_fichier){
 	Annee tab_donnee[20];
