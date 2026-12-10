@@ -6,10 +6,8 @@
 // rajt securité pour le fichier 
 // faire en sorte que quand on ecrit n'importe quoi quand on execute ca fasse pas une erreur de segmentation (saisissez l'année que vous voulez consulter: ukjh g i Erreur de segmentation) 
 
-
-#include<stdio.h>
-#include<stdlib.h>
-#include <string.h>
+#include"biblio.h"
+#include"crash_data.h"
 
 void viderBuffer() { // Vide le buffer d'entrée (stdin) en lisant et ignorant tous les caractères restants
     int c;
@@ -321,10 +319,10 @@ void menu(pArbre pliste){
         }
         }while((scanf("%d", &a))!=1 || a<2005 || a>2024);
         viderBuffer(); 
+		
         // Saisie du collision_id
     	do{
     	printf(" Indiquer le collision id de l'accident que vous voulez consulter: \n"); 
-    	scanf("%d", &y); 
     	if ((scanf("%d", &y))!=1 || y<0) {
             printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
         }
@@ -337,13 +335,11 @@ void menu(pArbre pliste){
 	    // Demander s'il veut continuer ou quitter
         do{
             printf("Voulez-vous rechercher un autre accident ? (1 : Oui / 0 : Quitter) : ");
-            retour_scanf=scanf("%d", &choix);
             viderBuffer();
-
-            if(retour_scanf!=1 || (choix!=0 && choix!=1)) {
+            if(scanf("%d", &choix)!=1 || (choix!=0 && choix!=1)) {
                 printf("Choix invalide. Tapez 1 pour continuer ou 0 pour quitter.\n");
             }
-        } while(retour_scanf!=1 || (choix!=0 && choix!=1));
+        } while(scanf("%d", &choix)!=1 || (choix!=0 && choix!=1));
 	}while(choix != 0);
 }
 
@@ -376,9 +372,9 @@ void libererAvl(pArbre pliste) {
     free(pliste);
 }
 
-void mode_crash_data(char* nom_fichier){
+void mode_crash_data(const char* nom_fichier){
 	pArbre pliste=NULL; // Initialisation d'un AVL vide
-	FILE* fi=fopen("nom_fichier", "r"); // faire ca dans les autres modes 
+	FILE* fi=fopen(nom_fichier, "r"); // faire ca dans les autres modes 
 	if(fi==NULL){
 		printf("erreur ouverture fichier");
 		exit(2); 
@@ -416,7 +412,7 @@ while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &a, &b, &c, &d, &e, &f, &g, &h, &
 
     // Libération complète de la mémoire (arbre + véhicules + victimes)
     libererAvl(pliste);
-    return 0;
+    return;
 }
 
 
