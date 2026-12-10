@@ -14,221 +14,35 @@ void afficherTitreMenu() {
 }
 
 
-void afficherAccueilAgeData() {
+ Bienvenue dans CavitY TaskForce#
 
-    printf("\033[1;36m");
-    printf("\n==================================================\n");
-    printf("                  🚗 ROAD DATA 🚗\n");
-    printf("==================================================\n");
-    printf("\033[0m");
+Il s'agit d'un jeu solo.
 
-    printf("\033[1;35m");
-    printf("\n              👥 PYRAMIDE DES AGES\n");
-    printf("\033[0m");
+**Lancement du jeu :
 
-    printf("\033[1;33m");
-    printf("\n          📊 Analyse des usagers de la route\n");
-    printf("\033[0m");
+-Pour pouvoir lancer le jeu il faudra au préalable installer SDL2 ainsi que SDL2_image et enfin SDL2_ttf.
 
-    printf("\033[1;32m");
-    printf("\n       🚘 Conducteurs - Passagers - Pietons\n");
-    printf("\033[0m");
+-Une fois ces bibliothèques initialisées sur votre ordinateur, 
+il suffira de s'introduire dans le fichier où se situe le "makefile" avec "cd ..." dans le terminal puis d'écrire make s'il n'existe pas déjà 		 d'executable (exe).
+S'il y a effectivement un exe lors de la récupération du projet et que l'execution de ce dernier ne marche pas, il est possible qu'en recréer un nouveau peut être pertinant. 
+Pour ce faire, il suffira d'écrire dans le terminal "make clean", puis de réecrire "make" pour réavoir un executable tout fraîs
 
-    printf("\033[1;36m");
-    printf("\n==================================================\n");
-    printf("\033[0m");
+-Il est possible qu'il y ait, dans le dossier, des fichiers qui s'appellent "save1.txt"/"save2.txt"/"save3.txt", il s'agit de sauvegardes. 
+Il est possible de sauvegarder dans ce jeu, et si ces fichiers existent alors ces sauvegardes sont déjà utilisées. Il existe 3 sauvegardes, et si les trois sont présentes donc inutilisables et que vous souhaitez en utiliser une, vous pouvez supprimer directement dans le dossier le fichier de sauvegarde auquel vous avez besoin (ex : "save2.txt"). Le programme creait ces fichiers tout seul, et il est tout de même possible de sauvegarder par-dessus une sauvegarde déjà existante en l'écrasant.
 
-    printf("\033[1;37m");
-    printf("\n          BIENVENUE DANS AGE DATA ! 👋\n\n");
-    printf("\033[0m");
-}
+**Comment jouer :
 
+-une fois le jeu executé, vous arriverez dans le menu principal. Les touches seront normalement explicitées à l'écran, et vous pourrez soit lancer une nouvelle partie ou bien en charger une autre précédement sauvegardée. Si aucune sauvegarde n'est disponible, la touche sera grisé et pas disponible.
+Remarque : il est impossible de cliquer sur les touches avec la souris, il faudra utiliser les touches du clavier
 
-void afficherVictime(Vehicule* v) {
+-Une fois dans le jeu, on utilise les flèche pour se déplacer, et la touche "E" pour pouvoir intéragir. Les intéractions sont explicité dans le cahier des charges du projet : https://cours.cyu.fr/pluginfile.php/338455/mod_folder/content/0/Projet_CavitY_Taskforce_2025_2026_v1.1.pdf?forcedownload=1
 
-    if(v == NULL) {
-        return;
-    }
+-Il est possible de sauvegarder à tout moment avec la touche "F1" pour placer la sauvegarde dans un fichier "save1.txt" et similairement pour les 2 autres avec les touches "F2" et "F3".
 
-    Victime* vic = v->liste_victime;
-    int num = 1;
+-Certaines intéraction comme prendre des objets coûtent de l'argent, le coût de ces derniers se retrouve dans les fichier "cout.txt"
 
-    // Compter le nombre de victimes
-    int total = 0;
-    Victime* p = vic;
+-Enfin, il est possible de quitter le jeu en appuyant sur la croix en haut à droite 
 
-    while(p != NULL) {
-        total++;
-        p = p->suivant;
-    }
+-Le jeu s'arrête lorsque l'on a perdu, c'est à dire lorsque un patient s'en va furieux alors que 3 autres patients étaient encore présents, un écran de fin de jeu s'affiche et il est alors possible de revenir à l'écran principal en appuyant sur Echap afin de relancer une autre partie, ou bien on peut quitter le jeu en appuyant sur la croix en haut à droite. 
 
-    printf("\n\033[1;32m");
-    printf("  👥 VICTIMES : %d\n", total);
-    printf("  ----------------------------------------\n");
-    printf("\033[0m");
-
-    if(vic == NULL) {
-        printf("\033[1;37m");
-        printf("  Aucune victime enregistree (0).\n");
-        printf("\033[0m");
-        return;
-    }
-
-    while(vic != NULL) {
-
-        printf("\033[1;36m");
-        printf("\n  👤 VICTIME %d\n", num);
-        printf("\033[0m");
-
-        // Age
-        printf("  Age : ");
-        if(vic->age != -1) {
-            printf("%d ans\n", vic->age);
-        }
-        else {
-            printf("Non renseigne\n");
-        }
-
-        // Genre
-        printf("  Genre : ");
-        switch(vic->genre) {
-            case 1:
-                printf("\033[1;34mHomme\033[0m\n");
-                break;
-            case 2:
-                printf("\033[1;35mFemme\033[0m\n");
-                break;
-            default:
-                printf("Non renseigne\n");
-                break;
-        }
-
-        // Severite
-        printf("  Severite : ");
-
-        switch(vic->severite) {
-            case 1:
-                printf("\033[1;32mIndemne\033[0m\n");
-                break;
-            case 2:
-                printf("\033[1;31mDecede\033[0m\n");
-                break;
-            case 3:
-                printf("\033[1;31mBlesse grave\033[0m\n");
-                break;
-            case 4:
-                printf("\033[1;33mBlesse leger\033[0m\n");
-                break;
-            default:
-                printf("Non renseignee\n");
-                break;
-        }
-
-        printf("  ----------------------------------------\n");
-
-        vic = vic->suivant;
-        num++;
-    }
-}
-
-
-
-void afficherAccident(pArbre pliste, long long accident_id) {
-
-    if(pliste == NULL) {
-        printf("\033[1;31m");
-        printf("\n🚨 Aucun accident enregistre.\n");
-        printf("\033[0m");
-        return;
-    }
-
-    pArbre p1 = rechercherAccident(pliste, accident_id);
-
-    if(p1 == NULL) {
-        printf("\033[1;31m");
-        printf("\n🚨 Aucun accident ne correspond a la recherche.\n");
-        printf("\033[0m");
-        return;
-    }
-
-    // En-tete du resultat
-    printf("\033[1;36m");
-    printf("\n==================================================\n");
-    printf("              🚗 ROAD DATA 🚗\n");
-    printf("             🚨 ACCIDENT TROUVE\n");
-    printf("==================================================\n");
-    printf("\033[0m");
-
-    printf("\033[1;33m");
-    printf("\n  🆔 Identifiant : %lld\n", p1->accident_id);
-    printf("\033[0m");
-
-    printf("\033[1;36m");
-    printf("\n--------------------------------------------------\n");
-    printf("\033[0m");
-
-    Vehicule* v = p1->liste_vehicule;
-    int i = 1;
-
-    while(v != NULL) {
-
-        printf("\033[1;33m");
-        printf("\n  🚘 VEHICULE %d\n", i);
-        printf("  ========================================\n");
-        printf("\033[0m");
-
-        printf("  Identifiant : %d\n", v->vehicule_id);
-
-        printf("\033[1;35m");
-        printf("  📍 Type de trajet : ");
-        printf("\033[0m");
-
-        switch(v->type_trajet) {
-            case -1:
-            case 0:
-                printf("Non renseigne\n");
-                break;
-
-            case 1:
-                printf("Domicile -> travail\n");
-                break;
-
-            case 2:
-                printf("Domicile -> ecole\n");
-                break;
-
-            case 3:
-                printf("Courses\n");
-                break;
-
-            case 4:
-                printf("Deplacement professionnel\n");
-                break;
-
-            case 5:
-                printf("Loisirs\n");
-                break;
-
-            default:
-                printf("Autres\n");
-                break;
-        }
-
-        // Affichage des victimes du vehicule
-        afficherVictime(v);
-
-        v = v->suivant;
-        i++;
-    }
-
-    printf("\033[1;36m");
-    printf("\n==================================================\n");
-    printf("              FIN DU RECAPITULATIF\n");
-    printf("==================================================\n");
-    printf("\033[0m");
-}
-
-
-
-
-
+Bonne experience de jeu !
