@@ -9,7 +9,7 @@
 #include"biblio.h"
 #include"crash_data.h"
 
-
+// errreur en rouge 
 
 pArbre creationArbre(long long accident_id){ // Alloue et initialise un nouveau nœud de l'AVL pour un accident donné
 	pArbre n=malloc(sizeof(Arbre)); 
@@ -362,7 +362,7 @@ void afficherAccident(pArbre pliste, long long accident_id) {
 }
 
 
-void menu2(pArbre pliste){
+/*void menu2(pArbre pliste){
 	int x,y,choix;
 	do{
 		int recup;
@@ -401,7 +401,85 @@ void menu2(pArbre pliste){
 		}while(recup!=1 || (choix!=0 && choix!=1));
 	}while(choix!=0);
 	printf("fin du programme\n"); 
+}*/
+
+void menu2(pArbre pliste){
+    int x, y, choix;
+    int recup;
+
+    do {
+        printf("\033[1;36m");
+        printf("\n==================================================\n");
+        printf("                MENU DE RECHERCHE \n");
+        printf("==================================================\n");
+        printf("\033[0m");
+
+        // 1. Saisie de l'année
+        do {
+            printf("\n  📅 Saisissez l'annee (2005 - 2024) : \n");
+            printf("-> ");
+            
+            recup = scanf("%d", &x);
+            viderBuffer();
+            
+            if(recup != 1 || x < 2005 || x > 2024){
+                printf("\033[1;31m");
+                printf("  [!] Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
+                printf("\033[0m");
+            }
+        } while(recup != 1 || x < 2005 || x > 2024);
+
+        // 2. Saisie du collision_id
+        do {
+            printf("\n  🆔 Indiquez le collision ID de l'accident : \n");
+            printf("-> ");
+            
+            recup = scanf("%d", &y);
+            viderBuffer();
+            
+            if(recup != 1 || y < 0){
+                printf("\033[1;31m");
+                printf("  [!] Saisie invalide. Veuillez entrer un identifiant positif ou nul.\n");
+                printf("\033[0m");
+            }
+        } while(recup != 1 || y < 0);
+
+        // Calcul clé et affichage
+        long long accident_id = (long long)x * 100000000LL + (long long)y;
+        
+        afficherAccident(pliste, accident_id);
+
+        // 3. Demander s'il veut continuer ou quitter
+        printf("\033[1;36m");
+        printf("\n--------------------------------------------------\n");
+        printf("\033[0m");
+        
+        do {
+            printf("\033[1;33m");
+            printf("  Voulez-vous rechercher un autre accident ?\n");
+            printf("\033[0m");
+            printf("  (1 : Oui / 0 : Quitter) : \n  > ");
+            
+            recup = scanf("%d", &choix);
+            viderBuffer();
+            
+            if(recup != 1 || (choix != 0 && choix != 1)){
+                printf("\033[1;31m");
+                printf("  [!] Choix invalide. Tapez 1 pour continuer ou 0 pour quitter.\n");
+                printf("\033[0m");
+            }
+        } while(recup != 1 || (choix != 0 && choix != 1));
+
+    } while(choix != 0);
+
+    // Sortie propre avec la même DA
+    printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("                FIN DU PROGRAMME\n");
+    printf("==================================================\n");
+    printf("\033[0m");
 }
+
 void libererVictime(Victime* vic){
 	Victime *tmp=NULL; 
 	while(vic!=NULL){
@@ -508,3 +586,5 @@ while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &a, &b, &c, &d, &e, &f, &g, &h, &
     libererAvl(pliste);
     return;
 }
+
+    
