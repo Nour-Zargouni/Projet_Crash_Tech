@@ -422,9 +422,24 @@ void lancerAgeData(const char* nom_fichier){
 	printf("  ====================================\n"); 
 	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type, intervalle, &compteurs);
 	afficherStatsTranche(&compteurs, choix, filtre_genre, filtre_type, intervalle); // Affichage des statistiques de la dernière tranche d'âge, qui n'a pas été affichée car pas de changement de tranche détécté après le dernier maillon
+	
+	// Continuer ou arrêter
+	do {
+			printf("\nVoulez-vous consulter une autre pyramide ? (1 pour oui, 0 pour quitter) : ");
+			if(scanf("%d", &choix)!=1){
+				printf("Erreur : entrez 1 ou 0.\n");
+				viderBuffer();
+				choix=-1;
+			} 
+			else{
+				viderBuffer();
+				if(choix!=1 && choix!=0){
+					printf("Erreur : tapez 1 pour continuer ou 0 pour quitter.\n");
+				}
+			}
+		}while(choix!=1 && choix!=0);
 	// liberation de la mémoire 
 	libererListe(pliste); 
-
     return; 
 }
 
