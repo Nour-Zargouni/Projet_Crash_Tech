@@ -1,14 +1,10 @@
-// verifier securité
-// ajt buffer
-// vider memoire
-
 #include"biblio.h"
 #include"age_data.h"
 
-void viderBuffer() { // Vide le buffer d'entrée (stdin) en lisant et ignorant tous les caractères restants
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
+// changer les genre chiffre et type chiffre 
+
+
+
 
 Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
 	Chainon* nouveau=malloc(sizeof(Chainon)); 
@@ -386,7 +382,7 @@ void lancerAgeData(const char* nom_fichier){
     Chainon* pliste=NULL;
 	FILE* fi=fopen(nom_fichier, "r"); 
 	if(fi==NULL){
-		printf("erreur ouverture fichier");
+		printf("erreur ouverture fichier\n");
 		exit(2); 
 	}
 	int a,b,c,d,e,f,g,h,i;
@@ -441,6 +437,7 @@ void lancerAgeData(const char* nom_fichier){
 			}
 		}while(choix!=1 && choix!=0);
 	}
+	printf("fin du programme\n"); 
 	libererListe(pliste);
 	return;
 }
