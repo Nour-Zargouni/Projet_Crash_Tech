@@ -328,7 +328,7 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // 
 				}
 			}while(*filtre_genre<0 || *filtre_genre>2); 
 		}
-    		else{
+    		else if(*choix==5){
 				do{
 					printf("1 - Homme \n"); 
 					printf("2 - Femme \n"); 
