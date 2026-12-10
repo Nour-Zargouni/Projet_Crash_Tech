@@ -304,42 +304,44 @@ void afficherAccident(pArbre pliste, long long accident_id) { // Affiche le réc
 }
 
 void menu(pArbre pliste){
-	int x,y, choix; 
+	int x,y,choix;
 	do{
-    	 // Saisie de l'année
-    	do{
-        printf("Saisissez l'annee que vous voulez consulter de 2005 à 2024 : ");
-        scanf("%d", &x);
-        viderBuffer(); // Nettoie le buffer après le scanf
-        if((scanf("%d", &x))!=1 || x<2005 || x>2024) {
-            printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
-        }
-        }while((scanf("%d", &x))!=1 || x<2005 || x>2024);
-        viderBuffer(); 
-		
-        // Saisie du collision_id
-    	do{
-    	printf(" Indiquer le collision id de l'accident que vous voulez consulter: \n"); 
-    	if ((scanf("%d", &y))!=1 || y<0) {
-            printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
-        }
-    	}while((scanf("%d", &y))!=1 || y<0);
-    	
-    	// Calcul clé et affichage
-    	long long accident_id=(long long)x*100000000+(long long)y; 
-	    afficherAccident(pliste, accident_id); 
-	    
-	    // Demander s'il veut continuer ou quitter
-        do{
-            printf("Voulez-vous rechercher un autre accident ? (1 : Oui / 0 : Quitter) : ");
-            viderBuffer();
-            if(scanf("%d", &choix)!=1 || (choix!=0 && choix!=1)) {
-                printf("Choix invalide. Tapez 1 pour continuer ou 0 pour quitter.\n");
-            }
-        } while(scanf("%d", &choix)!=1 || (choix!=0 && choix!=1));
+		int recup;
+		// Saisie de l'annee
+		do{
+			printf("Saisissez l'annee que vous voulez consulter de 2005 a 2024 : ");
+			recup=scanf("%d",&x);
+			viderBuffer();
+			if(recup!=1 || x<2005 || x>2024){
+				printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
+			}
+		}while(recup!=1 || x<2005 || x>2024);
+
+		// Saisie du collision_id
+		do{
+			printf("Indiquer le collision id de l'accident que vous voulez consulter : ");
+			recup=scanf("%d",&y);
+			viderBuffer();
+			if(recup!=1 || y<0){
+				printf("Saisie invalide. Veuillez entrer un identifiant positif ou nul.\n");
+			}
+		}while(recup!=1 || y<0);
+
+		// Calcul cle et affichage
+		long long accident_id=(long long)x*100000000LL+(long long)y;
+		afficherAccident(pliste,accident_id);
+
+		// Demander s'il veut continuer ou quitter
+		do{
+			printf("Voulez-vous rechercher un autre accident ? (1 : Oui / 0 : Quitter) : ");
+			recup=scanf("%d",&choix);
+			viderBuffer();
+			if(recup!=1 || (choix!=0 && choix!=1)){
+				printf("Choix invalide. Tapez 1 pour continuer ou 0 pour quitter.\n");
+			}
+		}while(recup!=1 || (choix!=0 && choix!=1));
 	}while(choix!=0);
 }
-
 void libererVictime(Victime* vic){
 	Victime *tmp=NULL; 
 	while(vic!=NULL){
@@ -370,6 +372,10 @@ void libererAvl(pArbre pliste) {
 }
 
 void mode_crash_data(const char* nom_fichier){
+	if(nom_fichier==NULL || nom_fichier[0]=='\0'){
+		printf("Erreur : nom de fichier invalide\n");
+		exit(1);
+	}
 	pArbre pliste=NULL; // Initialisation d'un AVL vide
 	FILE* fi=fopen(nom_fichier, "r"); // faire ca dans les autres modes 
 	if(fi==NULL){
