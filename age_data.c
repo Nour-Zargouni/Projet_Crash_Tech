@@ -251,6 +251,34 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 	}
 }
 
+void afficherAccueilAgeData(){
+    printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("                  🚗 ROAD DATA 🚗\n");
+    printf("==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;35m");
+    printf("\n              👥 PYRAMIDE DES AGES\n");
+    printf("\033[0m");
+
+    printf("\033[1;33m");
+    printf("\n          📊 Analyse des usagers de la route\n");
+    printf("\033[0m");
+
+    printf("\033[1;32m");
+    printf("\n       🚘 Conducteurs - Passagers - Pietons\n");
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("\033[0m");
+
+    printf("\n          BIENVENUE DANS AGE DATA ! 👋\n\n");
+
+}
+
+
 void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 	if(choix==NULL || filtre_genre==NULL || filtre_type==NULL || intervalle==NULL){ // verification des pointeurs
         return;
@@ -397,7 +425,8 @@ void lancerAgeData(const char* nom_fichier){
 		}
 	}
 	fclose(fi); 
-
+	// affichage de l'accueil 
+	afficherAccueilAgeData(); 
 	//menu avc les filtres
 	int choix=1;
 	while(choix==1){
