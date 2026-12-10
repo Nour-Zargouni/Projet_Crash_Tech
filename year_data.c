@@ -41,6 +41,7 @@ void lancerYearData(const char* nom_fichier){
     }
 	while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&f,&g,&h,&i)==9){
 		if(a<2005 || a>2024){
+			fclose(fi);
 			exit(4); 
 		}
 		if(f==1){
@@ -62,8 +63,8 @@ void lancerYearData(const char* nom_fichier){
 	fclose(fi);
 	int choix=1;
 	
-   while (continuer == 1) { // Boucle de consultation : repete jusqu'a ce que l'utilisateur saisisse 0 pour quitter
-        int x = 0;
+   while (choix==1) { // Boucle de consultation : repete jusqu'a ce que l'utilisateur saisisse 0 pour quitter
+        int x=0;
 	   
         // Saisie securisee de l'annee a consulter
         do {
