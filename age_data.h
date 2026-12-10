@@ -41,6 +41,8 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 
 void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle); // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 
+afficherAccueilAgeData(); 
+
 void libererListe(Chainon* pliste); // procédure permettant de libérer la mémoire alloué
 
 void afficheListe(Chainon *pliste);
