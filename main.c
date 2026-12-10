@@ -10,8 +10,11 @@ int main(int argc, char** argv){
             printf("Modes disponibles : CRASH_DATA, YEAR_DATA, AGE_DATA\n");
     		exit(1); 
     	}
-    
-       // 2. Regarder quel mode a été tapé dans argv[1] et appeler la bonne fonction
+    if(argv[2]==NULL || argv[2][0]=='\0'){
+		printf("Erreur : nom de fichier invalide.\n");
+		return 1;
+	}
+       //  Regarder quel mode a été tapé dans argv[1] et appeler la bonne fonction
         if (strcmp(argv[1], "CRASH_DATA")==0) { // strcmp compare et renvooie 0 si identiques
             lancerCrashData(argv[2]);
         } else if (strcmp(argv[1], "YEAR_DATA") == 0) {
