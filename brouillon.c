@@ -1,4 +1,17 @@
 
+void afficherTitreMenu() {
+
+    printf("\033[1;35m");
+    printf("\n");
+    printf("==================================================\n");
+    printf("                 ⚙️ MENU D'ANALYSE\n");
+    printf("==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n       Choisissez les statistiques a consulter !\n");
+    printf("\033[0m");
+}
 
 
 void afficherAccueilAgeData() {
