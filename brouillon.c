@@ -429,6 +429,46 @@ int main(int argc, char** argv){
 	//liberation memoire
 	libererVictime(vic); 
 	libererVehicule(v); 
+
+
+
+void afficherAccueil() {
+
+    printf("\033[1;36m");
+    printf("\n");
+    printf("  ==================================================\n");
+    printf("                                                    \n");
+    printf("              🚗  ROAD DATA  🚗                    \n");
+    printf("                                                    \n");
+    printf("  ==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;35m");
+    printf("\n          📊 STATISTIQUES DE SECURITE ROUTIERE\n");
+    printf("\033[0m");
+
+    printf("\033[1;33m");
+    printf("\n          🚦 Analyse des accidents de la route\n");
+    printf("\033[0m");
+
+    printf("\033[1;32m");
+    printf("\n          📅 Donnees disponibles : 2005 - 2024\n");
+    printf("\033[0m");
+
+    printf("\033[1;34m");
+    printf("\n  ==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;37m");
+    printf("\n          👋 BIENVENUE SUR NOTRE PROGRAMME !\n");
+    printf("\n          🚘 Consultez les statistiques routieres\n");
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n  ==================================================\n\n");
+    printf("\033[0m");
+}
+
 	libererAvl(pliste); 
 	return 0; 
 }
