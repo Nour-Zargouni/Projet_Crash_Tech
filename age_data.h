@@ -1,8 +1,5 @@
-#ifndef AGE_DATA_H
-#define AGE_DATA_H
+#include"biblio.h"
 
-#include "biblio.h"
-void viderBuffer(); 
 typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans l'accident 
 	int conducteur;
 	int passager;
@@ -49,7 +46,6 @@ void libererListe(Chainon* pliste); // procédure permettant de libérer la mém
 void afficheListe(Chainon *pliste);
 
 void lancerAgeData(const char* nom_fichier);
-#endif
 
 
 
