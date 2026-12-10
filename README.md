@@ -1,4 +1,4 @@
-Projet Crash Tech 
+Bienvenue dans le programme Crash Tech 
 
 Ce programme permet de consulter différentes statistiques sur les accidents de la route qui ont lieu en France entre 2005 et 2024.
 Pour cela, le programme utilise un fichier contenant les données des accidents, et permet de les trier et de les analyser afin d'obtenir différentes informations sur les années, les victimes et les véhicules impliqués.
@@ -23,5 +23,5 @@ Le mode AGE_DATA permet de consulter différentes statistiques sur les victimes 
 
 Le mode CRASH_DATA permet de rechercher un accident précis afin d'obtenir les informations qui lui sont associés. Le programme demande à l'utilisateur de rentrer l'année de l'accident ainsi que son identifiant (collision_id). Si l'accident est trouvé, le programme affiche la liste des véhicules impliqués dans l'accident, le type de trajet effectué par chaque véhicule, les victimes associées à chaque véhicule, l'âge et le genre des victimes ainsi que la gravité des blessures des victimes. Si aucun accident ne correspond à la recherche, un message d'erreur s'affiche pour prévenir l'utilisateur.
 
-
+Bonne utilisation du programme Crash Tech ! 
 
