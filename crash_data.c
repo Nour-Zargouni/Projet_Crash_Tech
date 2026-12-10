@@ -309,12 +309,12 @@ void menu(pArbre pliste){
     	 // Saisie de l'année
     	do{
         printf("Saisissez l'annee que vous voulez consulter de 2005 à 2024 : ");
-        scanf("%d", &a);
+        scanf("%d", &x);
         viderBuffer(); // Nettoie le buffer après le scanf
-        if((scanf("%d", &a))!=1 || a<2005 || a>2024) {
+        if((scanf("%d", &x))!=1 || a<2005 || a>2024) {
             printf("Saisie invalide. Veuillez entrer une annee entre 2005 et 2024.\n");
         }
-        }while((scanf("%d", &a))!=1 || a<2005 || a>2024);
+        }while((scanf("%d", &x))!=1 || a<2005 || a>2024);
         viderBuffer(); 
 		
         // Saisie du collision_id
@@ -337,7 +337,7 @@ void menu(pArbre pliste){
                 printf("Choix invalide. Tapez 1 pour continuer ou 0 pour quitter.\n");
             }
         } while(scanf("%d", &choix)!=1 || (choix!=0 && choix!=1));
-	}while(choix != 0);
+	}while(choix!=0);
 }
 
 void libererVictime(Victime* vic){
@@ -389,18 +389,19 @@ while(fscanf(fi, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &a, &b, &c, &d, &e, &f, &g, &h, &
         long long accident_id = (long long)a * 100000000LL + (long long)b;
         pliste=insertAVL_rec(pliste, accident_id, &j);
         pArbre accident=rechercherAccident(pliste, accident_id);
-        if(accident!=NULL) {
-            Vehicule* v=AjouterVehicule(accident, c, i);
-            int age;
-            int calcul_age=a-h;
-            if(h>0 && calcul_age>=0 && calcul_age<=130) {
-                age=calcul_age;
-            } 
-            else{
-                age=-1; // Age non renseigné ou incoherent
-            }
-            ajouterVictime(v, age, e, f, g);
-        }
+        if(accident!=NULL){
+			Vehicule* v=AjouterVehicule(accident, c, i);
+			if(v!=NULL){
+				int age;
+				int calcul_age=a-h;
+				if(h>0 && calcul_age>=0 && calcul_age<=130){
+					age=calcul_age;
+				}else{
+					age=-1;
+				}
+				ajouterVictime(v, age, e, f, g);
+			}
+		}
     }
     fclose(fi);
 
