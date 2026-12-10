@@ -371,7 +371,7 @@ void libererAvl(pArbre pliste) {
     free(pliste);
 }
 
-void mode_crash_data(const char* nom_fichier){
+void lancerCrashData(const char* nom_fichier){
 	if(nom_fichier==NULL || nom_fichier[0]=='\0'){
 		printf("Erreur : nom de fichier invalide\n");
 		exit(1);
