@@ -379,6 +379,10 @@ void afficheListe(Chainon *pliste){
 
 }
 void lancerAgeData(const char* nom_fichier){
+	if(nom_fichier==NULL || nom_fichier[0]=='\0'){
+		printf("Erreur : nom de fichier invalide\n");
+		exit(2);
+	}
     Chainon* pliste=NULL;
 	FILE* fi=fopen(nom_fichier, "r"); 
 	if(fi==NULL){
