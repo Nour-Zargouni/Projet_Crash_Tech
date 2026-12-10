@@ -205,7 +205,11 @@ void lancerYearData(const char* nom_fichier){
                 }
             }
         } while (choix!=1 && choix!=0);
-        printf("fin du programme\n"); 
+    printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("                FIN DU PROGRAMME\n");
+    printf("==================================================\n");
+    printf("\033[0m");
     }
 	return;  
 }
