@@ -39,16 +39,12 @@ void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int
 void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, int intervalle, Compteurs* compteurs);  //parcourt récursivement la liste chaînée, regroupe les statistiques par tranche d'âge et déclenche leur affichage.
 	
 
-void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle); // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
+void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle); // on utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 
-afficherAccueilAgeData(); 
+void afficherAccueilAgeData(); 
 
 void libererListe(Chainon* pliste); // procédure permettant de libérer la mémoire alloué
 
 void afficheListe(Chainon *pliste);
 
 void lancerAgeData(const char* nom_fichier);
-
-
-
-
