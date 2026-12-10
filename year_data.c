@@ -24,6 +24,10 @@ void initialiserTab(Annee tab[]){ // initialise le tableau
 
 
 void lancerYearData(const char* nom_fichier){
+	if(nom_fichier==NULL || nom_fichier[0]=='\0'){
+		printf("Erreur : nom de fichier invalide\n");
+		exit(2);
+	}
 	Annee tab_donnee[20];
 	initialiserTab(tab_donnee);  
 	FILE* fi=fopen(nom_fichier, "r"); 
