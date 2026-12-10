@@ -1,7 +1,4 @@
-#ifndef CRASH_DATA_H
-#define CRASH_DATA_H
-
-#include "biblio.h"
+#include"biblio.h"
 
 // buffer avant chque scanf
 // si pas de victimes afficher juste 0
@@ -11,10 +8,9 @@
 // rajt securité pour le fichier 
 // faire en sorte que quand on ecrit n'importe quoi quand on execute ca fasse pas une erreur de segmentation (saisissez l'année que vous voulez consulter: ukjh g i Erreur de segmentation) 
 
-#include"biblio.h"
-#include"crash_data.h"
 
-void viderBuffer() 
+
+void viderBuffer(); 
 
 typedef struct victime{ // Représente une victime associé à un véhicule (maillon d'une liste chainée de victimes)
 	int age; // Age=-1 si absent ou incohérent
@@ -41,44 +37,44 @@ typedef struct arbre{ // Représente un nœud de l'AVL correspondant à un accid
 
 typedef Arbre* pArbre;
 
-pArbre creationArbre(long long accident_id)// Alloue et initialise un nouveau nœud de l'AVL pour un accident donné
+pArbre creationArbre(long long accident_id);// Alloue et initialise un nouveau nœud de l'AVL pour un accident donné
 
-int max(int a, int b, int c) // Renvoie la plus grande valeur parmi trois entiers 
+int max(int a, int b, int c);  // Renvoie la plus grande valeur parmi trois entiers 
 
-int min(int a, int b, int c){
+int min(int a, int b, int c); 
 
-pArbre rotationDroite(pArbre a)
+pArbre rotationDroite(pArbre a); 
 
-pArbre rotationGauche(pArbre a)
+pArbre rotationGauche(pArbre a); 
 
-pArbre doubleRotationDroite(pArbre a)
+pArbre doubleRotationDroite(pArbre a); 
 
-pArbre doubleRotationGauche(pArbre a)
+pArbre doubleRotationGauche(pArbre a); 
 
-pArbre equilibrage(pArbre a)
+pArbre equilibrage(pArbre a); 
 
-pArbre insertAVL_rec(pArbre a, long long accident_id, int* h) 
+pArbre insertAVL_rec(pArbre a, long long accident_id, int* h);
 
-pArbre rechercherAccident(pArbre a, long long accident_id) 
+pArbre rechercherAccident(pArbre a, long long accident_id);
 
-Vehicule* creationVehicule(int vehicule_id, int type_trajet) 
+Vehicule* creationVehicule(int vehicule_id, int type_trajet); 
 
-Vehicule* AjouterVehicule(pArbre pliste, int vehicule_id, int type_trajet) 
+Vehicule* AjouterVehicule(pArbre pliste, int vehicule_id, int type_trajet); 
 
-Victime* creationVictime(int age, int type_victime, int severite, int genre) 
+Victime* creationVictime(int age, int type_victime, int severite, int genre); 
 
-void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre) 
+void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite, int genre); 
 
-void afficherVictime(Vehicule* v) 
+void afficherVictime(Vehicule* v); 
 
-void afficherAccident(pArbre pliste, long long accident_id) 
+void afficherAccident(pArbre pliste, long long accident_id); 
 
-void menu(pArbre pliste)
+void menu2(pArbre pliste);
 
-void libererVehicule(Vehicule* v) 
+void libererVictime(Victime* vic); 
 
-void libererAvl(pArbre pliste) 
+void libererVehicule(Vehicule* v); 
 
-void lancerCrashData(const char* nom_fichier
+void libererAvl(pArbre pliste); 
 
-#endif
+void lancerCrashData(const char* nom_fichier);
