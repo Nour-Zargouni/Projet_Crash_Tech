@@ -255,49 +255,47 @@ void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, 
 	}
 }
 
-void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
+void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 	if(choix==NULL || filtre_genre==NULL || filtre_type==NULL || intervalle==NULL){ // verification des pointeurs
         return;
     }
+	
     // Affiche les choix possibles.
-	printf("\n===== MENU PYRAMIDE DES AGES =====\n");
-	printf("1 - Statistiques par genre\n");
-	printf("2 - Statistiques par type d'usager\n");
-	printf("3 - Un type d'usager precis\n");
-	printf("4 - Un genre precis\n");
-	printf("5 - Intersection genre et type\n");
-	printf("Votre choix : ");
-    // Récupère la saisie de l'utilisateur
-	if (scanf("%d", choix)!=1) {
-	    printf("Erreur : veuillez entrer un nombre entier.\n");
-	    viderBuffer();
-	    *choix=-1;
-	} else {
-   		viderBuffer();
-	}
-	if(*choix<0 || *choix>5){  // Vérifie que la saisie est valide.
-		printf(" Errreur, choix invalide\n"); 
-		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
-		return; 
-	}
-	
-	// choix de l'intervalle
-	printf(" Saisir l'intervalle d'âge que vous voulez consulter: \n"); 
-	if(scanf("%d", intervalle)!=1) {
-	    printf("Erreur : veuillez entrer un nombre entier.\n");
-	    viderBuffer();
-	    *intervalle=0;
-	} 
-	else{
-    	viderBuffer();
-	}
-	if(*intervalle<=0 || *intervalle>100){
-		printf("intervalle invalide\n"); 
-		menu(pliste, choix, filtre_genre, filtre_type, intervalle); 
-		return; 
-	}
-	
-	// Demande les filtres nécessaires selon le choix.
+	do{
+		printf("\n===== MENU PYRAMIDE DES AGES =====\n");
+		printf("1 - Statistiques par genre\n");
+		printf("2 - Statistiques par type d'usager\n");
+		printf("3 - Un type d'usager precis\n");
+		printf("4 - Un genre precis\n");
+		printf("5 - Intersection genre et type\n");
+		printf("Votre choix : ");
+		if(scanf("%d", choix)!=1){
+			printf("Erreur : veuillez entrer un nombre entier.\n");
+			viderBuffer();
+			*choix=-1;
+		}else{
+			viderBuffer();
+			if(*choix<1 || *choix>5){
+				printf("Erreur : choix invalide (1 a 5).\n");
+			}
+		}
+	}while(*choix<1 || *choix>5);
+
+	do{
+		printf("Saisir l'intervalle d'age que vous voulez consulter (1 a 100) : ");
+		if(scanf("%d", intervalle)!=1){
+			printf("Erreur : veuillez entrer un nombre entier.\n");
+			viderBuffer();
+			*intervalle=0;
+		}else{
+			viderBuffer();
+			if(*intervalle<=0 || *intervalle>100){
+				printf("Erreur : intervalle invalide (1 a 100).\n");
+			}
+		}
+	}while(*intervalle<=0 || *intervalle>100);
+
+	// choix filtres nécessaires
 		if(*choix==3){
 			do{
 			printf("1 - Conducteur \n"); 
@@ -408,7 +406,7 @@ void lancerAgeData(const char* nom_fichier){
 		int mode=0;
 		int intervalle=0;
 		
-		menu(pliste, &mode, &filtre_genre, &filtre_type, &intervalle);
+		menu(&mode, &filtre_genre, &filtre_type, &intervalle);
 
 		Compteurs compteurs;
 		for(int j=0; j<3; j++) {
