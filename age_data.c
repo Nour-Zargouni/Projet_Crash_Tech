@@ -400,33 +400,33 @@ void lancerAgeData(const char* nom_fichier){
 	}
 	fclose(fi); 
 
-	//menu avc les filtres 
-	int choix, filtre_genre, filtre_type, intervalle;
-	//initialisation par défaut
-	filtre_type=-1; 
-	filtre_genre=-1, 
-	choix=0; 
-	intervalle=0; 
-	// menu 
-	menu(pliste, &choix, &filtre_genre, &filtre_type, &intervalle); 
-	// affichage
-	Compteurs compteurs; 
-	for(int i = 0; i < 3; i++) { // initialise toutes les cases à zéro 
-		compteurs.stats_par_genre[i].conducteur=0;
-		compteurs.stats_par_genre[i].passager=0;
-		compteurs.stats_par_genre[i].pieton=0;
-        }
-	compteurs.tranche_actuelle=-1; 
-	printf("  ====================================\n");  
-	printf("          PYRAMIDE DES AGES\n");
-	printf("  ====================================\n"); 
-	afficherPyramideIntersection(pliste, choix, filtre_genre, filtre_type, intervalle, &compteurs);
-	afficherStatsTranche(&compteurs, choix, filtre_genre, filtre_type, intervalle); // Affichage des statistiques de la dernière tranche d'âge, qui n'a pas été affichée car pas de changement de tranche détécté après le dernier maillon
-	
-	// Continuer ou arrêter
-	do {
+	//menu avc les filtres
+	int choix=1;
+	while(choix==1){
+		int filtre_type=-1;
+		int filtre_genre=-1;
+		int mode=0;
+		int intervalle=0;
+		
+		menu(pliste, &mode, &filtre_genre, &filtre_type, &intervalle);
+
+		Compteurs compteurs;
+		for(int j=0; j<3; j++) {
+			compteurs.stats_par_genre[j].conducteur=0;
+			compteurs.stats_par_genre[j].passager=0;
+			compteurs.stats_par_genre[j].pieton=0;
+		}
+		compteurs.tranche_actuelle=-1;
+
+		printf("  ====================================\n");
+		printf("          PYRAMIDE DES AGES\n");
+		printf("  ====================================\n");
+		afficherPyramideIntersection(pliste, mode, filtre_genre, filtre_type, intervalle, &compteurs);
+		afficherStatsTranche(&compteurs, mode, filtre_genre, filtre_type, intervalle);
+
+		do{
 			printf("\nVoulez-vous consulter une autre pyramide ? (1 pour oui, 0 pour quitter) : ");
-			if(scanf("%d", &choix)!=1){
+			if(scanf("%d", &choix)!=1) {
 				printf("Erreur : entrez 1 ou 0.\n");
 				viderBuffer();
 				choix=-1;
@@ -438,8 +438,7 @@ void lancerAgeData(const char* nom_fichier){
 				}
 			}
 		}while(choix!=1 && choix!=0);
-	// liberation de la mémoire 
-	libererListe(pliste); 
-    return; 
+	}
+	libererListe(pliste);
+	return;
 }
-
