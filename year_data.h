@@ -1,5 +1,7 @@
-#include<stdio.h>
-#include<stdlib.h>
+#ifndef YEAR_DATA_H
+#define YEAR_DATA_H
+
+#include "biblio.h"
 
 typedef struct{
 	int year; 
@@ -12,3 +14,4 @@ typedef struct{
 
 void initialiserTab(Annee tab[]);
 
+#endif
