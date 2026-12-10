@@ -531,6 +531,21 @@ void afficherBilan(Annee tab[], int indice, int x) {
 }
 
 
+void afficherErreur(const char* message) {
+
+    printf("\033[1;31m"); // Rouge
+
+    printf("\n");
+    printf("        ⚠️  ERREUR  ⚠️ \n");
+    printf("   --------------------------------\n");
+    printf("       %s\n", message);
+    printf("   --------------------------------\n");
+
+    printf("\033[0m"); // Retour couleur normale
+}
+
+
+
 	libererAvl(pliste); 
 	return 0; 
 }
