@@ -11,8 +11,6 @@ void viderBuffer() { // Vide le buffer d'entrée (stdin) en lisant et ignorant t
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-
-#include"year_data.h"
 void initialiserTab(Annee tab[]){ // initialise le tableau 
 	for(int i=0; i<20; i++){
 		tab[i].year=2005+i; 
