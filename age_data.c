@@ -278,8 +278,166 @@ void afficherAccueilAgeData(){
 
 }
 
+void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ 
+    if(choix==NULL || filtre_genre==NULL || filtre_type==NULL || intervalle==NULL){ 
+        return;
+    }
+    
+    // --- MENU PRINCIPAL ---
+    do{
+        printf("\033[1;36m");
+        printf("\n==================================================\n");
+        printf("              📊 MENU PYRAMIDE DES AGES\n");
+        printf("==================================================\n");
+        printf("\033[0m");
 
-void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
+        printf("  \033[1;33m[1]\033[0m Statistiques par genre\n");
+        printf("  \033[1;33m[2]\033[0m Statistiques par type d'usager\n");
+        printf("  \033[1;33m[3]\033[0m Un type d'usager précis\n");
+        printf("  \033[1;33m[4]\033[0m Un genre précis\n");
+        printf("  \033[1;33m[5]\033[0m Intersection genre et type\n");
+        
+        printf("\033[1;36m--------------------------------------------------\033[0m\n");
+        printf("  👉 Votre choix (1-5) : ");
+        
+        if(scanf("%d", choix)!=1){
+            printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+            viderBuffer();
+            *choix=-1;
+        } else {
+            viderBuffer();
+            if(*choix<1 || *choix>5){
+                printf("\033[1;31m  [Erreur] Choix invalide (veuillez choisir entre 1 et 5).\033[0m\n");
+            }
+        }
+    }while(*choix<1 || *choix>5);
+
+    // --- INTERVALLE D'AGE ---
+    do{
+        printf("\033[1;36m");
+        printf("\n==================================================\n");
+        printf("              ⏱️  INTERVALLE D'AGE\n");
+        printf("==================================================\n");
+        printf("\033[0m");
+        printf("  Saisir l'intervalle d'âge souhaité (1 à 100) : ");
+        
+        if(scanf("%d", intervalle)!=1){
+            printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+            viderBuffer();
+            *intervalle=0;
+        } else {
+            viderBuffer();
+            if(*intervalle<=0 || *intervalle>100){
+                printf("\033[1;31m  [Erreur] Intervalle invalide (doit être entre 1 et 100).\033[0m\n");
+            }
+        }
+    }while(*intervalle<=0 || *intervalle>100);
+
+    // SOUS-MENUS DE FILTRES
+    if(*choix==3){
+        do{
+            printf("\033[1;35m");
+            printf("\n--------------------------------------------------\n");
+            printf("              🚘 FILTRE : TYPE D'USAGER\n");
+            printf("--------------------------------------------------\n");
+            printf("\033[0m");
+            printf("  \033[1;33m[1]\033[0m Conducteur\n");
+            printf("  \033[1;33m[2]\033[0m Passager\n");
+            printf("  \033[1;33m[3]\033[0m Piéton\n");
+            printf("\033[1;35m--------------------------------------------------\033[0m\n");
+            printf("   Saisissez votre choix : ");
+            
+            if (scanf("%d", filtre_type) != 1) {
+                printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+                viderBuffer();
+                *filtre_type=-1;
+            } else {
+                viderBuffer();
+                if(*filtre_type<1 || *filtre_type>3) {
+                    printf("\033[1;31m  [Erreur] Type invalide (1 à 3).\033[0m\n");
+                }
+            }
+        }while(*filtre_type<1 || *filtre_type>3); 
+    }
+    else if(*choix==4){
+        do{
+            printf("\033[1;35m");
+            printf("\n--------------------------------------------------\n");
+            printf("              👥 FILTRE : GENRE\n");
+            printf("--------------------------------------------------\n");
+            printf("\033[0m");
+            printf("  \033[1;33m[1]\033[0m Homme\n");
+            printf("  \033[1;33m[2]\033[0m Femme\n");
+            printf("  \033[1;33m[0]\033[0m Non révélé\n");
+            printf("\033[1;35m--------------------------------------------------\033[0m\n");
+            printf("  Saisissez votre choix : ");
+            
+            if (scanf("%d", filtre_genre)!=1) {
+                printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+                viderBuffer();
+                *filtre_genre=-1;
+            } else {
+                viderBuffer();
+                if(*filtre_genre<0 || *filtre_genre>2){
+                    printf("\033[1;31m  [Erreur] Genre invalide (0 à 2).\033[0m\n");
+                }
+            }
+        }while(*filtre_genre<0 || *filtre_genre>2); 
+    }
+    else if(*choix==5){
+        do{
+            printf("\033[1;35m");
+            printf("\n--------------------------------------------------\n");
+            printf("        👥 INTERSECTION : 1/2 - GENRE\n");
+            printf("--------------------------------------------------\n");
+            printf("\033[0m");
+            printf("  \033[1;33m[1]\033[0m Homme\n");
+            printf("  \033[1;33m[2]\033[0m Femme\n");
+            printf("  \033[1;33m[0]\033[0m Non révélé\n");
+            printf("\033[1;35m--------------------------------------------------\n");
+            printf("  👉 Saisissez le genre : ");
+            
+            if (scanf("%d", filtre_genre)!=1) {
+                printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+                viderBuffer();
+                *filtre_genre=-1;
+            } else {
+                viderBuffer();
+                if(*filtre_genre<0 || *filtre_genre>2){
+                    printf("\033[1;31m  [Erreur] Genre invalide (0 à 2).\033[0m\n");
+                }
+            }
+        }while(*filtre_genre<0 || *filtre_genre>2); 
+        
+        do{
+            printf("\033[1;35m");
+            printf("\n--------------------------------------------------\n");
+            printf("      🚘 INTERSECTION : 2/2 - TYPE D'USAGER\n");
+            printf("--------------------------------------------------\n");
+            printf("\033[0m");
+            printf("  \033[1;33m[1]\033[0m Conducteur\n");
+            printf("  \033[1;33m[2]\033[0m Passager\n");
+            printf("  \033[1;33m[3]\033[0m Piéton\n");
+            printf("\033[1;35m--------------------------------------------------\n");
+            printf("  👉 Saisissez le type d'usager : ");
+            
+            if (scanf("%d", filtre_type) != 1) {
+                printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
+                viderBuffer();
+                *filtre_type=-1;
+            } else {
+                viderBuffer();
+                if(*filtre_type<1 || *filtre_type>3){
+                    printf("\033[1;31m  [Erreur] Type invalide (1 à 3).\033[0m\n");
+                }
+            }
+        }while(*filtre_type<1 || *filtre_type>3);           
+    }
+    printf("\n"); 
+}
+
+
+/*void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // pn utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
 	if(choix==NULL || filtre_genre==NULL || filtre_type==NULL || intervalle==NULL){ // verification des pointeurs
         return;
     }
@@ -383,7 +541,7 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){ // 
 					}while(*filtre_type<1 || *filtre_type>3); 			
 		}
 	printf(" \n"); 
-}
+}*/
 
 void libererListe(Chainon* pliste) { // procédure permettant de libérer la mémoire alloué
     Chainon* p1=pliste;
