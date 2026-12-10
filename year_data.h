@@ -1,6 +1,5 @@
 #ifndef YEAR_DATA_H
 #define YEAR_DATA_H
-
 #include "biblio.h"
 
 typedef struct{
@@ -11,7 +10,7 @@ typedef struct{
 	int blesse_leger; 
 	int blesse_grave; 
 }Annee; 
-
+void viderBuffer();
 void initialiserTab(Annee tab[]);
 
 #endif
