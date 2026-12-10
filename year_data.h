@@ -1,5 +1,3 @@
-#ifndef YEAR_DATA_H
-#define YEAR_DATA_H
 #include "biblio.h"
 
 typedef struct{
@@ -10,7 +8,9 @@ typedef struct{
 	int blesse_leger; 
 	int blesse_grave; 
 }Annee; 
-void viderBuffer();
+
 void initialiserTab(Annee tab[]);
+void afficherAccueil1(); 
+void afficherBilan1(Annee tab[], int indice, int x); 
 void lancerYearData(const char* nom_fichier);
-#endif
+
