@@ -469,6 +469,68 @@ void afficherAccueil() {
     printf("\033[0m");
 }
 
+void afficherBilan(Annee tab[], int indice, int x) {
+
+    printf("\n");
+
+    // Titre du bilan
+    printf("\033[1;36m");
+    printf("==================================================\n");
+    printf("              🚗 ROAD DATA 🚗\n");
+    printf("==================================================\n");
+    printf("\033[0m");
+
+    printf("\033[1;35m");
+    printf("\n              📊 BILAN DE L'ANNEE %d\n", x);
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n--------------------------------------------------\n");
+    printf("\033[0m");
+
+    // Nombre total d'accidents
+    printf("\033[1;37m");
+    printf("\n  🚘 NOMBRE TOTAL D'ACCIDENTS : %d\n",
+           tab[indice].nb_total_accident);
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n--------------------------------------------------\n");
+    printf("\033[0m");
+
+    // Victimes indemnes
+    printf("\033[1;32m");
+    printf("\n  🟢 Victimes indemnes : %d\n",
+           tab[indice].indemne);
+    printf("\033[0m");
+
+    // Victimes décédées
+    printf("\033[1;31m");
+    printf("\n  🔴 Victimes decedees : %d\n",
+           tab[indice].mort);
+    printf("\033[0m");
+
+    // Blessés graves
+    printf("\033[1;33m");
+    printf("\n  🟠 Blesses graves : %d\n",
+           tab[indice].blesse_grave);
+    printf("\033[0m");
+
+    // Blessés légers
+    printf("\033[1;35m");
+    printf("\n  🟣 Blesses legers : %d\n",
+           tab[indice].blesse_leger);
+    printf("\033[0m");
+
+    printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("                 FIN DU BILAN\n");
+    printf("==================================================\n");
+    printf("\033[0m");
+
+}
+
+
 	libererAvl(pliste); 
 	return 0; 
 }
