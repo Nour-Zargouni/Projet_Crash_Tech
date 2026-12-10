@@ -96,9 +96,11 @@ void afficherBarre(float pourcentage, const char* nom, const char* couleur) {
 
 
 void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int filtre_type, int intervalle){ // affiche les statistiques cumulées d'une tranche d'âge
-
+	
+	printf("\033[1;36m");
 	printf("\n  Tranche d'age : %d - %d ans\n", compteurs->tranche_actuelle, compteurs->tranche_actuelle+intervalle-1);
 	printf("  ------------------------------------------------\n");
+	printf("\033[0m");
 	
 	int total=calculerTotalTranche(compteurs); // va nous servir comme dénominateur pour calculer les pourcentages
 	// 1er cas: stats par genre 
@@ -274,7 +276,7 @@ void afficherAccueilAgeData(){
     printf("\n==================================================\n");
     printf("\033[0m");
 
-    printf("\n          BIENVENUE DANS AGE DATA ! 👋\n\n");
+    printf("\n          BIENVENUE DANS AGE DATA ! \n\n");
 
 }
 
@@ -298,7 +300,7 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){
         printf("  \033[1;33m[5]\033[0m Intersection genre et type\n");
         
         printf("\033[1;36m--------------------------------------------------\033[0m\n");
-        printf("  👉 Votre choix (1-5) : ");
+        printf("   Votre choix (1-5) : ");
         
         if(scanf("%d", choix)!=1){
             printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
@@ -395,7 +397,8 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){
             printf("  \033[1;33m[2]\033[0m Femme\n");
             printf("  \033[1;33m[0]\033[0m Non révélé\n");
             printf("\033[1;35m--------------------------------------------------\n");
-            printf("  👉 Saisissez le genre : ");
+            printf("\033[0m");
+            printf("   Saisissez le genre : ");
             
             if (scanf("%d", filtre_genre)!=1) {
                 printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
@@ -419,7 +422,8 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){
             printf("  \033[1;33m[2]\033[0m Passager\n");
             printf("  \033[1;33m[3]\033[0m Piéton\n");
             printf("\033[1;35m--------------------------------------------------\n");
-            printf("  👉 Saisissez le type d'usager : ");
+            printf("\033[0m");
+            printf("   Saisissez le type d'usager : ");
             
             if (scanf("%d", filtre_type) != 1) {
                 printf("\033[1;31m  [Erreur] Veuillez entrer un nombre entier.\033[0m\n");
@@ -433,6 +437,7 @@ void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle){
             }
         }while(*filtre_type<1 || *filtre_type>3);           
     }
+     printf("\033[0m");
     printf("\n"); 
 }
 
@@ -602,10 +607,12 @@ void lancerAgeData(const char* nom_fichier){
 			compteurs.stats_par_genre[j].pieton=0;
 		}
 		compteurs.tranche_actuelle=-1;
-
+		
+		printf("\033[1;36m");
 		printf("  ====================================\n");
 		printf("          PYRAMIDE DES AGES\n");
 		printf("  ====================================\n");
+		printf("\033[0m");
 		afficherPyramideIntersection(pliste, mode, filtre_genre, filtre_type, intervalle, &compteurs);
 		afficherStatsTranche(&compteurs, mode, filtre_genre, filtre_type, intervalle);
 
@@ -624,7 +631,12 @@ void lancerAgeData(const char* nom_fichier){
 			}
 		}while(choix!=1 && choix!=0);
 	}
-	printf("fin du programme\n"); 
+	printf("\033[1;36m");
+    printf("\n==================================================\n");
+    printf("                FIN DU PROGRAMME\n");
+    printf("==================================================\n");
+    printf("\033[0m");
 	libererListe(pliste);
 	return;
 }
+	
