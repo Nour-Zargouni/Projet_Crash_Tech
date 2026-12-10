@@ -1,9 +1,7 @@
-#include<stdio.h>
-#include<stdlib.h>
-#define VIOLET "\033[35m"// code couleur ANSI
-#define VERT "\033[32m"
-#define JAUNE "\033[33m"
-#define RESET "\033[0m"
+#ifndef AGE_DATA_H
+#define AGE_DATA_H
+
+#include "biblio.h"
 
 typedef struct{ // Stocke les compteurs pour chaque type d'usager impliqué dans l'accident 
 	int conducteur;
@@ -49,7 +47,7 @@ void menu(Chainon* pliste, int* choix, int* filtre_genre, int* filtre_type, int*
 void libererListe(Chainon* pliste); // procédure permettant de libérer la mémoire alloué
 
 void afficheListe(Chainon *pliste);
-
+#endif
 
 
 
