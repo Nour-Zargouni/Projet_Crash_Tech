@@ -12,5 +12,5 @@ typedef struct{
 }Annee; 
 void viderBuffer();
 void initialiserTab(Annee tab[]);
-
+void lancerYearData(const char* nom_fichier);
 #endif
