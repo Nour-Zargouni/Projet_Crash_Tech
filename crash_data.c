@@ -222,9 +222,6 @@ void ajouterVictime(Vehicule* vehicule, int age, int type_victime, int severite,
 }
 
 
-
-
-
 void afficherVictime(Vehicule* v) { // Affiche toutes les victimes associées à un véhicule
     Victime* vic=v->liste_victime;
     int num=1;
