@@ -1,7 +1,14 @@
 // verifier securité
 // ajt buffer
 // vider memoire
+
+#include'biblio.h"
 #include"age_data.h"
+
+void viderBuffer() { // Vide le buffer d'entrée (stdin) en lisant et ignorant tous les caractères restants
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
 
 Chainon* creationChainon(int age){ // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
 	Chainon* nouveau=malloc(sizeof(Chainon)); 
@@ -328,13 +335,9 @@ void afficheListe(Chainon *pliste){
 	}
 
 }
-int main(int argc, char** argv){
-	if(argc!=3){ // ajt des securités pour verifier que ce qu'on ecrit quand on execute est juste 
-		printf("erreur dans le nombre d'argument"); 
-		exit(1); 
-	}
+void lancerAgeData(const char* nom_fichier){
     Chainon* pliste=NULL;
-	FILE* fi=fopen("cy_crash.csv", "r"); 
+	FILE* fi=fopen(nom_fichier, "r"); 
 	if(fi==NULL){
 		printf("erreur ouverture fichier");
 		exit(2); 
@@ -377,6 +380,6 @@ int main(int argc, char** argv){
 	// liberation de la mémoire 
 	libererListe(pliste); 
 
-    return 0; 
+    return; 
 }
 
