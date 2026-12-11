@@ -16,35 +16,30 @@ typedef struct chainon{ // nb d'âges pas connu donc liste chainée + pratique
 	struct chainon* suivant; 
 }Chainon; // stocke les stats d'un âge précis 
 
-// Structure permettant de stocker temporairement les statistiques cumulées pour une tranche d'âge et de mémoriser la tranche actuellement traitée lors du parcours récursif de la liste chaînée.
-typedef struct {
+typedef struct { //Structure permettant de stocker temporairement les statistiques cumulées pour une tranche d'âge et de mémoriser la tranche actuellement traitée lors du parcours récursif de la liste chaînée.
 	StatsUsagers stats_par_genre[3]; 
 	int tranche_actuelle; // Début de la tranche actuellement traitée
 } Compteurs;
 
-Chainon* creationChainon(int age); // fonction qui permet de créer un chainon contenant un tableau où chaque case correspond à un genre
+Chainon* creationChainon(int age); 
 
-void incrementerStats(StatsUsagers stats[], int type_usager, int genre); // procédure permettant d'incrémenter les types d'usagers en fonction de leur genre
+void incrementerStats(StatsUsagers stats[], int type_usager, int genre); 
 
-Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager); // permet d'insérer chaque chaînon correspondant à un age dans l'ordre croisant pour facilité l'affichage de la pyramide des âges
-   // liste vide ou âge plus petit que la tête de liste
+Chainon* insertCroissant(Chainon* pliste, int age, int genre, int type_usager); 
 
-int calculerTotalTranche(Compteurs* compteurs); // fonction qui calcule le nombre total d'impliqués dans un tranche d'âge 
-
+int calculerTotalTranche(Compteurs* compteurs); 
 
 void afficherBarre(float pourcentage, const char* nom, const char* couleur); 
 
 void afficherStatsTranche(Compteurs* compteurs, int choix, int filtre_genre, int filtre_type, int intervalle);
 	
-void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, int intervalle, Compteurs* compteurs);  //parcourt récursivement la liste chaînée, regroupe les statistiques par tranche d'âge et déclenche leur affichage.
-	
+void afficherPyramideIntersection(Chainon* pliste, int choix, int filtre_genre, int filtre_type, int intervalle, Compteurs* compteurs);  
 
-void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle); // on utilise des pointeurs afin de récupérer les valeurs renseigné pour les utiliser dans affichePyramide
+void menu(int* choix, int* filtre_genre, int* filtre_type, int* intervalle); 
 
 void afficherAccueilAgeData(); 
 
-void libererListe(Chainon* pliste); // procédure permettant de libérer la mémoire alloué
+void libererListe(Chainon* pliste); 
 
 void afficheListe(Chainon *pliste);
 
-void lancerAgeData(const char* nom_fichier);
