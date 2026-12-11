@@ -1,17 +1,5 @@
 #include"biblio.h"
 
-// buffer avant chque scanf
-// si pas de victimes afficher juste 0
-// faire une boucle pour redemander a l'utilisateur (il quitte quand il appuiesur 0)
-// verifier qu'on a pas ecrit n'importe quoi pour les != argv
-// faire un .h pour les bibli et on enleve les bibli de tt les autres .h 
-// rajt securité pour le fichier 
-// faire en sorte que quand on ecrit n'importe quoi quand on execute ca fasse pas une erreur de segmentation (saisissez l'année que vous voulez consulter: ukjh g i Erreur de segmentation) 
-
-
-
-void viderBuffer(); 
-
 typedef struct victime{ // Représente une victime associé à un véhicule (maillon d'une liste chainée de victimes)
 	int age; // Age=-1 si absent ou incohérent
 	int type_victime; 
@@ -37,9 +25,9 @@ typedef struct arbre{ // Représente un nœud de l'AVL correspondant à un accid
 
 typedef Arbre* pArbre;
 
-pArbre creationArbre(long long accident_id);// Alloue et initialise un nouveau nœud de l'AVL pour un accident donné
+pArbre creationArbre(long long accident_id);
 
-int max(int a, int b, int c);  // Renvoie la plus grande valeur parmi trois entiers 
+int max(int a, int b, int c);  
 
 int min(int a, int b, int c); 
 
