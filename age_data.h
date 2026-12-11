@@ -43,3 +43,4 @@ void libererListe(Chainon* pliste);
 
 void afficheListe(Chainon *pliste);
 
+void lancerAgeData(const char* nom_fichier); 
